@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Fling Ranch">
+  <defs>
+    <linearGradient id="fb" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2e1f13"/>
+      <stop offset="1" stop-color="#120d09"/>
+    </linearGradient>
+    <linearGradient id="fr" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff3d6"/>
+      <stop offset=".5" stop-color="#ffd27a"/>
+      <stop offset="1" stop-color="#c98a26"/>
+    </linearGradient>
+    <linearGradient id="fe" x1=".2" y1="0" x2=".8" y2="1">
+      <stop offset="0" stop-color="#ffe1b0"/>
+      <stop offset=".5" stop-color="#ffc27a"/>
+      <stop offset="1" stop-color="#e9954a"/>
+    </linearGradient>
+    <linearGradient id="ff" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffbf2"/>
+      <stop offset="1" stop-color="#f8d9aa"/>
+    </linearGradient>
+  </defs>
+  <circle cx="32" cy="32" r="31" fill="url(#fb)"/>
+  <circle cx="32" cy="32" r="29.4" fill="none" stroke="url(#fr)" stroke-width="3"/>
+  <!-- floppy ears -->
+  <g id="fe-left">
+    <path d="M20.5 17 C15 13 7.5 16 5.2 23.5 C3.2 31 4.2 41.5 9.2 45.7 C12.7 48.7 17.5 46.5 16.7 42.2 C16 37 17.2 29.5 21.2 24.5 Z" fill="url(#fe)"/>
+    <path d="M19.2 20.5 C14.7 18.2 10.2 20.8 8.7 26.5 C7.2 32.5 8 39.5 11 43.2 C12.7 45 14.2 43 13.7 40.2 C13 35.5 14.5 29.2 18.7 25 Z" fill="#ffa97a" fill-opacity=".6"/>
+  </g>
+  <use href="#fe-left" transform="translate(64 0) scale(-1 1)"/>
+  <!-- head -->
+  <g transform="translate(32 32) scale(.93 1) translate(-32 -32)">
+    <path d="M32 17 C39 17 44.5 21 45.7 27.5 C49 28.7 49.7 33 46.7 35 C49.2 37.7 47.2 41.5 43.2 41.2 C42.5 45 38.5 46.7 35.2 45.2 C34.2 47.2 29.8 47.2 28.8 45.2 C25.5 46.7 21.5 45 20.8 41.2 C16.8 41.5 14.8 37.7 17.3 35 C14.3 33 15 28.7 18.3 27.5 C19.5 21 25 17 32 17 Z" fill="url(#ff)"/>
+  </g>
+  <!-- tuft -->
+  <path d="M26.8 19.8 C26 16.2 27.8 13.2 30.7 11.5 C31 13.4 32 13.9 33 13 C34.2 14.9 35.8 15.7 37.5 18.2 C35.2 17 33.4 17.5 32 18.8 C30.5 17.5 28.8 17.8 26.8 19.8 Z" fill="#ffe7bd"/>
+  <!-- eyes -->
+  <g id="fx-eye-left">
+    <ellipse cx="25.3" cy="30.5" rx="5.6" ry="6.4" fill="#1b120c"/>
+    <ellipse cx="25.3" cy="30.7" rx="3.9" ry="4.6" fill="#e89a3c"/>
+    <ellipse cx="25.3" cy="30.9" rx="2.2" ry="2.9" fill="#140c07"/>
+    <circle cx="23.3" cy="28.1" r="1.7" fill="#fffdf6"/>
+    <circle cx="27.2" cy="33.2" r="0.85" fill="#ffe6b8"/>
+  </g>
+  <g id="fx-eye-right">
+    <ellipse cx="38.7" cy="30.5" rx="5.6" ry="6.4" fill="#1b120c"/>
+    <ellipse cx="38.7" cy="30.7" rx="3.9" ry="4.6" fill="#e89a3c"/>
+    <ellipse cx="38.7" cy="30.9" rx="2.2" ry="2.9" fill="#140c07"/>
+    <circle cx="36.7" cy="28.1" r="1.7" fill="#fffdf6"/>
+    <circle cx="40.6" cy="33.2" r="0.85" fill="#ffe6b8"/>
+  </g>
+  <!-- nose + smile -->
+  <path d="M29.1 37.2 C29.8 36.2 34.2 36.2 34.9 37.2 C33.8 38.7 32.8 39.6 32 39.6 C31.2 39.6 30.2 38.7 29.1 37.2 Z" fill="#1b120c"/>
+  <path d="M27.8 41 C30 42.4 34 42.4 36.2 41 C35.7 44.7 34.3 46 32 46 C29.7 46 28.3 44.7 27.8 41 Z" fill="#2a180f"/>
+  <path d="M29.8 43.5 C30.6 45.5 33.4 45.5 34.2 43.5 C32.8 44.3 31.2 44.3 29.8 43.5 Z" fill="#ff9578"/>
+</svg>
