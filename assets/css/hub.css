@@ -2,6 +2,7 @@
    ROCKYET GAMES — hub de estudio
    Hero animado, juego destacado, estantería de juegos, estudio, devlog y
    comunidad. Hereda tokens y componentes de base.css.
+   Paleta "Neon Vineyard": negro, morado vino, verde neón y rojo.
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
@@ -12,8 +13,8 @@
   overflow: clip;
   padding-top: clamp(1.5rem, 4vw, 2.5rem);
   background:
-    radial-gradient(70% 60% at 80% 6%, rgba(255, 200, 97, 0.16), transparent 62%),
-    radial-gradient(55% 50% at 4% 22%, rgba(226, 103, 58, 0.09), transparent 60%),
+    radial-gradient(70% 60% at 80% 6%, rgba(140, 255, 63, 0.09), transparent 62%),
+    radial-gradient(58% 54% at 4% 22%, rgba(111, 33, 73, 0.42), transparent 60%),
     var(--bg);
 }
 .hub-hero::before {
@@ -21,7 +22,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(30rem 26rem at var(--px, 78%) var(--py, 24%), rgba(255, 200, 97, 0.13), transparent 65%);
+  background: radial-gradient(30rem 26rem at var(--px, 78%) var(--py, 24%), rgba(168, 72, 127, 0.2), transparent 65%);
 }
 
 .hub-hero-grid {
@@ -125,7 +126,7 @@
   width: 42%;
   aspect-ratio: 812 / 492;
   transform: rotate(2deg);
-  border-color: rgba(253, 243, 226, 0.22);
+  border-color: rgba(246, 241, 255, 0.22);
 }
 
 .hero-note {
@@ -139,7 +140,7 @@
   padding: 0.6rem 0.8rem;
   border-radius: 14px;
   border: 1px solid var(--line-gold);
-  background: rgba(16, 11, 8, 0.8);
+  background: rgba(7, 6, 10, 0.82);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
   box-shadow: 0 22px 50px -20px rgba(0, 0, 0, 0.8);
@@ -213,7 +214,7 @@
    2. Juego destacado
    -------------------------------------------------------------------------- */
 .games {
-  background: linear-gradient(180deg, rgba(255, 200, 97, 0.04), transparent 24%), var(--bg);
+  background: linear-gradient(180deg, rgba(111, 33, 73, 0.26), transparent 24%), var(--bg);
 }
 
 .feature-game {
@@ -229,7 +230,7 @@
   overflow: hidden;
   border-radius: 22px;
   border: 1px solid var(--line-gold);
-  background: #1a120c;
+  background: #120b19;
   box-shadow: 0 44px 90px -40px rgba(0, 0, 0, 0.85);
 }
 .feature-media img {
@@ -257,8 +258,8 @@
   gap: 0.4rem;
   padding: 0.38rem 0.7rem;
   border-radius: 999px;
-  border: 1px solid rgba(253, 243, 226, 0.22);
-  background: rgba(16, 11, 8, 0.66);
+  border: 1px solid rgba(246, 241, 255, 0.22);
+  background: rgba(7, 6, 10, 0.7);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   color: var(--cream);
@@ -268,7 +269,7 @@
   text-transform: uppercase;
   line-height: 1.2;
 }
-.tag--gold { border-color: var(--line-gold); color: var(--gold); background: rgba(16, 11, 8, 0.78); }
+.tag--gold { border-color: var(--line-gold); color: var(--gold); background: rgba(7, 6, 10, 0.8); }
 
 .feature-copy .status-pill { margin-bottom: 1.1rem; }
 .feature-copy h2 { font-size: clamp(2.4rem, 4.6vw, 3.9rem); }
@@ -297,7 +298,7 @@
   padding: 0.42rem 0.85rem;
   border-radius: 999px;
   border: 1px solid var(--line-gold);
-  background: rgba(255, 200, 97, 0.08);
+  background: rgba(140, 255, 63, 0.09);
   color: var(--gold-soft);
   font-size: 0.64rem;
   font-weight: 600;
@@ -312,7 +313,7 @@
   flex: none;
   border-radius: 50%;
   background: var(--gold);
-  box-shadow: 0 0 0 4px rgba(255, 200, 97, 0.16);
+  box-shadow: 0 0 0 4px rgba(140, 255, 63, 0.18);
 }
 
 .chips {
@@ -327,7 +328,7 @@
   padding: 0.45rem 0.75rem;
   border-radius: 999px;
   border: 1px solid var(--line);
-  background: rgba(253, 243, 226, 0.03);
+  background: rgba(246, 241, 255, 0.03);
   color: var(--cream);
   font-size: 0.68rem;
   font-weight: 600;
@@ -346,7 +347,7 @@
 
 .feature-note {
   margin-top: 1.1rem;
-  color: rgba(220, 200, 173, 0.78);
+  color: rgba(194, 183, 215, 0.78);
   font-size: 0.82rem;
   line-height: 1.55;
   max-width: 44ch;
@@ -414,12 +415,12 @@
 }
 .card-art--starfall {
   background:
-    radial-gradient(1.5px 1.5px at 18% 28%, rgba(255, 255, 255, 0.8), transparent),
-    radial-gradient(1.5px 1.5px at 72% 18%, rgba(255, 255, 255, 0.65), transparent),
-    radial-gradient(1.5px 1.5px at 42% 62%, rgba(255, 255, 255, 0.5), transparent),
-    radial-gradient(1.5px 1.5px at 86% 54%, rgba(255, 255, 255, 0.6), transparent),
-    radial-gradient(120% 140% at 50% 120%, rgba(74, 222, 255, 0.22), transparent 55%),
-    linear-gradient(180deg, #090d17, #101a2b);
+    radial-gradient(1.5px 1.5px at 18% 28%, rgba(246, 241, 255, 0.8), transparent),
+    radial-gradient(1.5px 1.5px at 72% 18%, rgba(246, 241, 255, 0.65), transparent),
+    radial-gradient(1.5px 1.5px at 42% 62%, rgba(246, 241, 255, 0.5), transparent),
+    radial-gradient(1.5px 1.5px at 86% 54%, rgba(246, 241, 255, 0.6), transparent),
+    radial-gradient(120% 140% at 50% 120%, rgba(140, 255, 63, 0.2), transparent 55%),
+    linear-gradient(180deg, #07060a, #1a0e22);
 }
 .card-art--starfall::before {
   content: "";
@@ -429,8 +430,8 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #9ff6ff;
-  box-shadow: 0 0 18px 4px rgba(120, 230, 255, 0.75);
+  background: #c7ff9e;
+  box-shadow: 0 0 18px 4px rgba(140, 255, 63, 0.7);
 }
 .card-art--starfall::after {
   content: "";
@@ -439,17 +440,17 @@
   top: -6%;
   width: 2px;
   height: 64%;
-  background: linear-gradient(180deg, transparent, #9ff6ff);
+  background: linear-gradient(180deg, transparent, var(--ember));
   transform: rotate(28deg);
-  opacity: 0.65;
+  opacity: 0.7;
 }
 .card-art--next {
   display: flex;
   align-items: flex-end;
   padding: 0.75rem 1.1rem;
   background:
-    repeating-linear-gradient(135deg, rgba(255, 200, 97, 0.08) 0 10px, transparent 10px 26px),
-    radial-gradient(80% 120% at 82% 0%, rgba(255, 200, 97, 0.18), transparent 60%),
+    repeating-linear-gradient(135deg, rgba(140, 255, 63, 0.07) 0 10px, transparent 10px 26px),
+    radial-gradient(80% 120% at 82% 0%, rgba(111, 33, 73, 0.55), transparent 60%),
     var(--surface);
 }
 .card-art--next .big-num {
@@ -458,7 +459,7 @@
   font-weight: 700;
   line-height: 0.78;
   letter-spacing: -0.05em;
-  color: rgba(255, 200, 97, 0.26);
+  color: rgba(140, 255, 63, 0.22);
 }
 
 .game-card h3 {
@@ -483,7 +484,7 @@
   flex-wrap: wrap;
 }
 .card-meta {
-  color: rgba(220, 200, 173, 0.68);
+  color: rgba(194, 183, 215, 0.68);
   font-size: 0.66rem;
   font-weight: 600;
   letter-spacing: 0.14em;
@@ -513,7 +514,7 @@
    4. Estudio
    -------------------------------------------------------------------------- */
 .studio {
-  background: linear-gradient(180deg, rgba(255, 200, 97, 0.03), transparent 30%), var(--bg-soft);
+  background: linear-gradient(180deg, rgba(111, 33, 73, 0.22), transparent 30%), var(--bg-soft);
   border-block: 1px solid var(--line-soft);
 }
 
@@ -536,7 +537,7 @@
   padding: 1.5rem;
   border-radius: 16px;
   border: 1px solid var(--line);
-  background: rgba(253, 243, 226, 0.025);
+  background: rgba(246, 241, 255, 0.025);
   transition: border-color 0.3s var(--ease);
 }
 .principle:hover { border-color: var(--line-gold); }
@@ -560,7 +561,7 @@
   padding: 1.2rem 1.25rem;
   border-radius: 14px;
   border: 1px solid var(--line);
-  background: rgba(253, 243, 226, 0.03);
+  background: rgba(246, 241, 255, 0.03);
 }
 .stat-card strong {
   display: block;
@@ -608,7 +609,7 @@
   padding: clamp(1.4rem, 2.6vw, 1.7rem);
   border-radius: 18px;
   border: 1px solid var(--line);
-  background: linear-gradient(180deg, rgba(253, 243, 226, 0.045), rgba(253, 243, 226, 0.015));
+  background: linear-gradient(180deg, rgba(246, 241, 255, 0.045), rgba(246, 241, 255, 0.015));
   transition: border-color 0.3s var(--ease), transform 0.3s var(--ease);
 }
 .update-card:hover { border-color: var(--line-gold); transform: translateY(-3px); }
@@ -626,7 +627,7 @@
   color: var(--gold);
 }
 .update-kind {
-  color: rgba(220, 200, 173, 0.62);
+  color: rgba(194, 183, 215, 0.62);
   font-size: 0.6rem;
   font-weight: 600;
   letter-spacing: 0.14em;
