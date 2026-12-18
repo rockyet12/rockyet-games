@@ -3,6 +3,7 @@
    Hereda tokens, header/footer, ticker, hero-stats y comunidad de base.css.
    Secciones propias: hero, loop, capturas, statement, mundo, rareza, modos,
    rancho, jefe, founder gift, roadmap y FAQ.
+   Paleta "Neon Vineyard": negro, morado vino, verde neón y rojo.
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
@@ -12,8 +13,8 @@
   position: relative;
   overflow: clip;
   background:
-    radial-gradient(70% 60% at 80% 6%, rgba(255, 200, 97, 0.16), transparent 62%),
-    radial-gradient(55% 50% at 4% 22%, rgba(226, 103, 58, 0.09), transparent 60%),
+    radial-gradient(70% 60% at 80% 6%, rgba(140, 255, 63, 0.09), transparent 62%),
+    radial-gradient(58% 54% at 4% 22%, rgba(111, 33, 73, 0.42), transparent 60%),
     var(--bg);
 }
 
@@ -97,8 +98,8 @@
   z-index: 2;
   padding: 0.4rem 0.75rem;
   border-radius: 999px;
-  border: 1px solid rgba(253, 243, 226, 0.2);
-  background: rgba(16, 11, 8, 0.62);
+  border: 1px solid rgba(246, 241, 255, 0.2);
+  background: rgba(7, 6, 10, 0.66);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   color: var(--cream);
@@ -202,12 +203,15 @@
 }
 
 /* --------------------------------------------------------------------------
-   3. Capturas in-game (banda crema)
+   3. Capturas in-game (banda vino oscuro)
    -------------------------------------------------------------------------- */
 .captures {
   position: relative;
-  background: var(--cream);
-  color: var(--ink);
+  background:
+    radial-gradient(120% 120% at 10% 0%, rgba(111, 33, 73, 0.4), transparent 55%),
+    var(--bg-soft);
+  color: var(--cream);
+  border-block: 1px solid var(--line-soft);
   padding-block: clamp(3.75rem, 8vw, 7rem);
 }
 .captures::before {
@@ -220,8 +224,8 @@
   background-size: 180px 180px;
 }
 .captures .wrap { position: relative; }
-.captures h2 { color: var(--ink); }
-.captures .section-head > p { color: var(--ink-soft); }
+.captures h2 { color: var(--cream); }
+.captures .section-head > p { color: var(--cream-dim); }
 
 .captures-rail {
   position: relative;
@@ -246,16 +250,16 @@
   aspect-ratio: 812 / 492;
   overflow: hidden;
   border-radius: 14px;
-  border: 1px solid rgba(27, 18, 12, 0.16);
-  background: #e8d9c3;
-  box-shadow: 0 22px 45px -22px rgba(27, 18, 12, 0.45);
+  border: 1px solid rgba(246, 241, 255, 0.16);
+  background: var(--surface);
+  box-shadow: 0 22px 45px -22px rgba(0, 0, 0, 0.7);
 }
 .capture-frame img { width: 100%; height: 100%; object-fit: cover; }
 .capture figcaption {
   display: flex;
   gap: 0.65rem;
   margin-top: 0.9rem;
-  color: var(--ink-soft);
+  color: var(--cream-dim);
   font-size: 0.8rem;
   font-weight: 500;
   line-height: 1.45;
@@ -263,13 +267,13 @@
 .capture figcaption span {
   font-family: var(--font-display);
   font-weight: 600;
-  color: #8f5420;
+  color: var(--gold);
   font-variant-numeric: tabular-nums;
 }
 
 .captures-hint {
   margin: 0.85rem var(--gutter) 0;
-  color: var(--ink-soft);
+  color: var(--cream-dim);
   font-size: 0.66rem;
   font-weight: 600;
   letter-spacing: 0.14em;
@@ -309,7 +313,7 @@
   width: 34rem;
   height: 34rem;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 200, 97, 0.17), transparent 65%);
+  background: radial-gradient(circle, rgba(168, 72, 127, 0.25), transparent 65%);
   pointer-events: none;
 }
 .statement .wrap { position: relative; }
@@ -329,7 +333,7 @@
    5. Mundo / islas
    -------------------------------------------------------------------------- */
 .world {
-  background: linear-gradient(180deg, rgba(255, 200, 97, 0.04), transparent 28%), var(--bg);
+  background: linear-gradient(180deg, rgba(111, 33, 73, 0.26), transparent 28%), var(--bg);
 }
 .zones-grid {
   display: grid;
@@ -343,7 +347,7 @@
   padding: clamp(1.4rem, 2.4vw, 1.75rem);
   border-radius: 18px;
   border: 1px solid var(--line);
-  background: rgba(253, 243, 226, 0.028);
+  background: rgba(246, 241, 255, 0.028);
   transition: border-color 0.3s var(--ease), transform 0.3s var(--ease);
 }
 .zone-card:hover { border-color: var(--line-gold); transform: translateY(-3px); }
@@ -375,7 +379,7 @@
   padding: 0.3rem 0.6rem;
   border-radius: 999px;
   border: 1px solid var(--line-soft);
-  background: rgba(253, 243, 226, 0.02);
+  background: rgba(246, 241, 255, 0.03);
   color: var(--cream);
   font-size: 0.62rem;
   font-weight: 600;
@@ -395,7 +399,7 @@
    6. Rareza
    -------------------------------------------------------------------------- */
 .rarity {
-  background: linear-gradient(180deg, rgba(255, 200, 97, 0.05), transparent 32%), var(--bg-soft);
+  background: linear-gradient(180deg, rgba(140, 255, 63, 0.035), transparent 32%), var(--bg-soft);
   border-block: 1px solid var(--line-soft);
 }
 .rarity-grid { display: grid; gap: clamp(2.25rem, 5vw, 4rem); }
@@ -412,7 +416,7 @@
   padding: 0.34rem 0.65rem;
   border-radius: 999px;
   border: 1px solid var(--line-gold);
-  background: rgba(255, 200, 97, 0.06);
+  background: rgba(140, 255, 63, 0.06);
   color: var(--gold-soft);
   font-size: 0.62rem;
   font-weight: 600;
@@ -438,7 +442,7 @@
   letter-spacing: -0.01em;
   color: var(--band);
 }
-.bar { height: 5px; border-radius: 99px; background: rgba(253, 243, 226, 0.07); overflow: hidden; }
+.bar { height: 5px; border-radius: 99px; background: rgba(246, 241, 255, 0.08); overflow: hidden; }
 .bar i {
   display: block;
   height: 100%;
@@ -460,7 +464,7 @@
   text-align: right;
   white-space: nowrap;
 }
-.rarity-row--mythic .bar i { box-shadow: 0 0 20px rgba(255, 107, 87, 0.55); }
+.rarity-row--mythic .bar i { box-shadow: 0 0 20px rgba(255, 51, 85, 0.55); }
 .rarity-row--mythic .band::after { content: " ✦"; font-size: 0.62em; vertical-align: 0.2em; }
 
 @media (min-width: 640px) {
@@ -488,7 +492,7 @@
   padding: 0.55rem;
   border: 1px solid var(--line);
   border-radius: 20px;
-  background: rgba(253, 243, 226, 0.028);
+  background: rgba(246, 241, 255, 0.03);
 }
 .split-media img {
   width: 100%;
@@ -500,7 +504,7 @@
 }
 .split-media figcaption {
   padding: 0.75rem 0.4rem 0.25rem;
-  color: rgba(220, 200, 173, 0.72);
+  color: var(--cream-dim);
   font-size: 0.66rem;
   font-weight: 500;
   letter-spacing: 0.16em;
@@ -519,7 +523,7 @@
    8. Modos (PvP, parkour, trading, huevos)
    -------------------------------------------------------------------------- */
 .modes {
-  background: linear-gradient(180deg, rgba(255, 200, 97, 0.05), transparent 32%), var(--bg-soft);
+  background: linear-gradient(180deg, rgba(111, 33, 73, 0.3), transparent 32%), var(--bg-soft);
   border-block: 1px solid var(--line-soft);
 }
 .modes-grid {
@@ -534,7 +538,7 @@
   padding: clamp(1.4rem, 2.4vw, 1.7rem);
   border-radius: 18px;
   border: 1px solid var(--line);
-  background: rgba(253, 243, 226, 0.03);
+  background: rgba(246, 241, 255, 0.03);
   transition: border-color 0.3s var(--ease), transform 0.3s var(--ease);
 }
 .mode-card:hover { border-color: var(--line-gold); transform: translateY(-3px); }
@@ -574,14 +578,15 @@
 }
 
 /* --------------------------------------------------------------------------
-   9. Founder Gift (banda dorada)
+   9. Founder Gift (banda vino y rojo)
    -------------------------------------------------------------------------- */
 .founder {
   position: relative;
   overflow: clip;
   padding-block: clamp(3.5rem, 8vw, 6.75rem);
-  color: var(--ink);
-  background: radial-gradient(120% 140% at 10% 0%, #ffeec6 0%, #ffcf74 38%, #e7a63c 100%);
+  color: var(--cream);
+  background: radial-gradient(120% 140% at 10% 0%, #7a2450 0%, #4a122f 40%, #1c0714 100%);
+  border-block: 1px solid rgba(140, 255, 63, 0.14);
 }
 .founder::before {
   content: "";
@@ -602,7 +607,7 @@
   font-size: clamp(5.5rem, 19vw, 19rem);
   line-height: 0.78;
   letter-spacing: -0.055em;
-  color: rgba(27, 18, 12, 0.055);
+  color: rgba(246, 241, 255, 0.05);
   white-space: nowrap;
   pointer-events: none;
   user-select: none;
@@ -618,8 +623,8 @@
   display: inline-flex;
   padding: 0.42rem 0.9rem;
   border-radius: 999px;
-  background: var(--ink);
-  color: var(--gold);
+  background: var(--gold);
+  color: var(--ink);
   font-size: 0.66rem;
   font-weight: 700;
   letter-spacing: 0.18em;
@@ -629,13 +634,13 @@
 .founder h2 {
   margin: 1.1rem 0 0;
   max-width: 15ch;
-  color: var(--ink);
+  color: var(--cream);
   font-size: clamp(2.3rem, 5.4vw, 4.3rem);
 }
 .founder-copy > p {
   margin: 1.25rem 0 0;
   max-width: 44ch;
-  color: rgba(27, 18, 12, 0.85);
+  color: var(--cream-dim);
   font-size: clamp(1rem, 1.25vw, 1.12rem);
   line-height: 1.6;
 }
@@ -646,8 +651,8 @@
   gap: 1rem 1.35rem;
   margin-top: 2rem;
 }
-.founder-fine { font-size: 0.8rem; color: rgba(27, 18, 12, 0.72); }
-.founder .btn:focus-visible { outline-color: var(--ink); }
+.founder-fine { font-size: 0.8rem; color: rgba(246, 241, 255, 0.66); }
+.founder .btn:focus-visible { outline-color: var(--cream); }
 
 .founder-pass {
   width: 100%;
@@ -655,9 +660,11 @@
   margin-inline: auto;
   padding: 1.4rem 1.4rem 1.2rem;
   border-radius: 18px;
-  border: 1px solid rgba(27, 18, 12, 0.12);
-  background: #fff9ee;
-  box-shadow: 0 30px 60px -20px rgba(70, 40, 8, 0.5), inset 0 1px 0 #fff;
+  border: 1px solid var(--line-gold);
+  background: rgba(7, 6, 10, 0.72);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.06);
   transform: rotate(-1.2deg);
 }
 .founder-pass.reveal { transform: rotate(-1.2deg); }
@@ -669,7 +676,7 @@
   border-radius: 50%;
   object-fit: cover;
   border: 2px solid var(--gold);
-  box-shadow: 0 4px 12px rgba(70, 40, 8, 0.2);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
 }
 .pass-title { display: flex; flex-direction: column; flex: 1; min-width: 0; line-height: 1.05; }
 .pass-title span {
@@ -677,7 +684,7 @@
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #8f5420;
+  color: var(--gold);
 }
 .pass-title strong {
   font-family: var(--font-display);
@@ -690,7 +697,7 @@
   font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.08em;
-  color: rgba(27, 18, 12, 0.64);
+  color: rgba(246, 241, 255, 0.58);
   white-space: nowrap;
 }
 .pass-rows {
@@ -698,7 +705,7 @@
   gap: 0.6rem;
   margin-top: 1.15rem;
   padding-top: 1.1rem;
-  border-top: 2px dashed rgba(27, 18, 12, 0.16);
+  border-top: 2px dashed rgba(246, 241, 255, 0.18);
 }
 .pass-rows div { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
 .pass-rows span {
@@ -706,22 +713,22 @@
   font-weight: 500;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: rgba(27, 18, 12, 0.62);
+  color: rgba(194, 183, 215, 0.82);
 }
 .pass-rows strong {
   font-family: var(--font-display);
   font-weight: 600;
   font-size: 1.1rem;
-  color: var(--ink);
+  color: var(--cream);
 }
 .pass-foot {
   margin: 1.1rem 0 0;
   padding-top: 0.85rem;
-  border-top: 1px solid rgba(27, 18, 12, 0.1);
+  border-top: 1px solid rgba(246, 241, 255, 0.1);
   font-size: 0.66rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(27, 18, 12, 0.64);
+  color: rgba(194, 183, 215, 0.75);
 }
 
 @media (min-width: 900px) {
@@ -763,7 +770,7 @@
 }
 .timeline > li:first-child .tl-node {
   background: var(--gold);
-  box-shadow: 0 0 0 4px rgba(255, 200, 97, 0.16);
+  box-shadow: 0 0 0 4px rgba(140, 255, 63, 0.18);
 }
 .tl-when {
   font-size: 0.66rem;
