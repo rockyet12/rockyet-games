@@ -29,6 +29,9 @@ jobs:
 
   deploy:
     needs: test
+    # GitHub Pages de este plan no publica desde repos privados: se omite hasta
+    # elegir hosting externo o volver público el repo (o tener GitHub Pro).
+    if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages
