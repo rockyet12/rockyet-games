@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rockyet12.github.io/rockyet-games/sitemap.xml
