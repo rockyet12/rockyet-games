@@ -159,3 +159,50 @@ test("las páginas no contienen placeholders sin terminar ni comentarios TODO", 
     }
   }
 });
+
+test("el kit de banners y redes sociales está completo y en las medidas correctas", () => {
+  const dir = "assets/games/fling-ranch/";
+  const files = [
+    "keyart_v2_16x9.jpg",
+    "keyart_v2_9x16.jpg",
+    "thumbnail_v2_a_1920x1080.jpg",
+    "thumbnail_v2_a_1920x1080.png",
+    "thumbnail_v2_b_1920x1080.jpg",
+    "thumbnail_v2_b_1920x1080.png",
+    "tiktok_cover_v2.png",
+    "og_1200x630.jpg",
+    "banner_square_1080x1080.jpg",
+    "banner_square_1080x1080.png",
+    "logo_v2.svg",
+    "favicon_v2.svg",
+    "icon_v2_emblem_512.png",
+    "icon_v2_beast_512.png",
+  ];
+  for (const name of files) {
+    const file = dir + name;
+    assert.ok(existsSync(resolve(ROOT, file)), `falta ${file}`);
+    assert.ok(statSync(resolve(ROOT, file)).size > 1000, `${file} está vacío o truncado`);
+  }
+
+  const pngSize = (name) => {
+    const buf = readFileSync(resolve(ROOT, dir + name));
+    assert.equal(buf.subarray(1, 4).toString("ascii"), "PNG", `${name} no es PNG`);
+    return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
+  };
+  assert.deepEqual(pngSize("thumbnail_v2_a_1920x1080.png"), { width: 1920, height: 1080 });
+  assert.deepEqual(pngSize("thumbnail_v2_b_1920x1080.png"), { width: 1920, height: 1080 });
+  assert.deepEqual(pngSize("tiktok_cover_v2.png"), { width: 1080, height: 1920 });
+  assert.deepEqual(pngSize("banner_square_1080x1080.png"), { width: 1080, height: 1080 });
+  assert.deepEqual(pngSize("icon_v2_emblem_512.png"), { width: 512, height: 512 });
+  assert.deepEqual(pngSize("icon_v2_beast_512.png"), { width: 512, height: 512 });
+});
+
+test("la plantilla de banners del repo referencia assets existentes", () => {
+  const file = "docs/banners/banner.html";
+  assert.ok(existsSync(resolve(ROOT, file)), "falta la plantilla de banners");
+  const html = read(file);
+  assert.match(html, /assets\/games\/fling-ranch\/keyart_v2_16x9\.jpg/);
+  assert.match(html, /f-thumbA/);
+  assert.match(html, /f-tiktok/);
+  assert.ok(existsSync(resolve(ROOT, "docs/banners/README.md")), "falta docs/banners/README.md");
+});
