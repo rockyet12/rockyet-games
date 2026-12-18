@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Fling Ranch: Ragdoll Beasts — Coming soon on Roblox</title>
+  <script>document.documentElement.classList.add("js");</script>
+  <meta name="description" content="Fling a ragdoll beast across the ranch and let distance decide its rarity. 52 species, 6 rarity bands, 4-round PvP, Coin Parkour, safe trading and 8 weekly raid bosses — coming soon to Roblox.">
+  <meta name="theme-color" content="#100b08">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://rockyet12.github.io/rockyet-games/games/fling-ranch/">
+
+  <meta property="og:site_name" content="Rockyet Games">
+  <meta property="og:title" content="Fling Ranch: Ragdoll Beasts — Coming soon on Roblox">
+  <meta property="og:description" content="Distance decides rarity. Fling a ragdoll beast across the ranch, fill your pen and build the strangest ranch on Roblox.">
+  <meta property="og:url" content="https://rockyet12.github.io/rockyet-games/games/fling-ranch/">
+  <meta property="og:image" content="https://rockyet12.github.io/rockyet-games/assets/games/fling-ranch/keyart_v2_16x9.jpg">
+  <meta property="og:image:alt" content="A fluffy cream ragdoll beast mid-hop on a golden-hour ranch.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fling Ranch: Ragdoll Beasts — Coming soon on Roblox">
+  <meta name="twitter:description" content="Distance decides rarity. A skill-based ragdoll ranch, coming soon to Roblox.">
+  <meta name="twitter:image" content="https://rockyet12.github.io/rockyet-games/assets/games/fling-ranch/keyart_v2_16x9.jpg">
+
+  <link rel="icon" href="../../assets/games/fling-ranch/favicon_v2.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../assets/games/fling-ranch/icon_v2_emblem_512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/game.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "Fling Ranch: Ragdoll Beasts",
+    "url": "https://rockyet12.github.io/rockyet-games/games/fling-ranch/",
+    "description": "A skill-based ragdoll ranch where fling distance decides a beast's rarity. Coming soon to Roblox.",
+    "image": "https://rockyet12.github.io/rockyet-games/assets/games/fling-ranch/keyart_v2_16x9.jpg",
+    "genre": ["Ranch", "Physics", "Multiplayer"],
+    "gamePlatform": ["Roblox"],
+    "operatingSystem": ["Roblox"],
+    "applicationCategory": "Game",
+    "playMode": "MultiPlayer",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "publisher": { "@type": "Organization", "name": "Rockyet Games", "url": "https://rockyet12.github.io/rockyet-games/" }
+  }
+  </script>
+</head>
+<body>
+  <!--
+    FLING RANCH — página del juego (Rockyet Games)
+    Links configurables en ../../assets/js/config.js (window.ROCKYET.links).
+    Si un link está vacío, la UI muestra "Coming soon" sin romperse.
+  -->
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Fling Ranch — top of page">
+        <img src="../../assets/games/fling-ranch/logo_v2.svg" alt="" width="40" height="40" decoding="async">
+        <span class="brand-name"><strong>Fling Ranch</strong><small>Ragdoll Beasts</small></span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Primary">
+        <a href="../../">Studio</a>
+        <a href="#loop">The loop</a>
+        <a href="#world">World</a>
+        <a href="#modes">Modes</a>
+        <a href="#community">Community</a>
+        <a class="btn btn-gold nav-cta" data-link="game" data-empty-href="#community" data-empty-label="Play on Roblox — coming soon" data-ready-label="Play on Roblox" href="#community">Play on Roblox — coming soon</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-quiet btn-sm hide-sm" data-link="discord" data-empty-href="#community" data-empty-label="Discord" href="#community">Discord</a>
+        <a class="btn btn-gold btn-sm hide-sm" data-link="game" data-empty-href="#community" data-empty-label="Play on Roblox — coming soon" data-ready-label="Play on Roblox" href="#community">Play on Roblox — coming soon</a>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============================== HERO ============================== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-grid">
+        <div class="hero-copy" data-stagger>
+          <p class="eyebrow reveal"><span class="dot" aria-hidden="true"></span> Coming soon · Roblox · Mobile-first</p>
+          <h1 class="reveal" id="hero-title">Fling.<br>Collect.<br><em>Train.</em></h1>
+          <p class="hero-lede reveal">A ragdoll ranch where <strong>distance decides rarity</strong>. Launch a beast across the field, fill your pen, and build the strangest ranch on Roblox.</p>
+          <div class="hero-cta reveal">
+            <a class="btn btn-gold btn-lg" data-link="game" data-empty-href="#community" data-empty-label="Play on Roblox — coming soon" data-ready-label="Play on Roblox" href="#community">Play on Roblox — coming soon</a>
+            <a class="btn btn-outline btn-lg" href="#loop">See the loop <span aria-hidden="true">↓</span></a>
+          </div>
+          <ul class="hero-plays reveal" aria-label="Good to know">
+            <li>Free to play</li>
+            <li>No paid rolls</li>
+            <li>8 players per server</li>
+          </ul>
+        </div>
+
+        <div class="hero-art reveal" id="heroArt">
+          <picture>
+            <img src="../../assets/games/fling-ranch/keyart_v2_16x9.jpg" width="1344" height="768" alt="A fluffy cream ragdoll beast mid-hop on a golden-hour ranch among wooden fences." fetchpriority="high" decoding="async">
+          </picture>
+          <p class="hero-caption">Fling Ranch · golden hour at the ranch</p>
+        </div>
+      </div>
+
+      <div class="hero-stats">
+        <div class="wrap hero-stats-inner">
+          <div><strong data-count="52">52</strong><span>Species</span></div>
+          <div><strong data-count="6">6</strong><span>Rarity bands</span></div>
+          <div><strong data-count="8">8</strong><span>Raid bosses</span></div>
+          <div><strong data-count="8">8</strong><span>Players / server</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== TICKER ============================== -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <div class="ticker-set">
+          <span>52 species</span><span>6 rarity bands</span><span>8 raid bosses</span><span>PvP arena</span><span>Coin parkour</span><span>Safe trading</span><span>8 players</span>
+        </div>
+        <div class="ticker-set">
+          <span>52 species</span><span>6 rarity bands</span><span>8 raid bosses</span><span>PvP arena</span><span>Coin parkour</span><span>Safe trading</span><span>8 players</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================== LOOP ============================== -->
+    <section class="section loop" id="loop" aria-labelledby="loop-title">
+      <div class="wrap">
+        <header class="section-head section-head--split reveal">
+          <div>
+            <span class="kicker">The loop</span>
+            <h2 id="loop-title">One fling.<br>A whole ranch.</h2>
+          </div>
+          <p>Every launch is a decision: charge, angle, wind and a little chaos. Where the ragdoll lands decides the band; what you do after decides the ranch.</p>
+        </header>
+
+        <ol class="steps" data-stagger>
+          <li class="step reveal">
+            <span class="step-index" aria-hidden="true">01</span>
+            <div class="step-body">
+              <div class="step-head">
+                <h3>Fling</h3>
+                <span class="step-tag">Skill-based</span>
+              </div>
+              <p>Hold to charge into the sweet spot, pick your angle and release. The server re-simulates the flight and measures the real landing.</p>
+            </div>
+          </li>
+          <li class="step reveal">
+            <span class="step-index" aria-hidden="true">02</span>
+            <div class="step-body">
+              <div class="step-head">
+                <h3>Collect</h3>
+                <span class="step-tag">52 species</span>
+              </div>
+              <p>Common to Mythic, plus Shiny and Giant mutations. Every species has its own element, silhouette and coin income.</p>
+            </div>
+          </li>
+          <li class="step reveal">
+            <span class="step-index" aria-hidden="true">03</span>
+            <div class="step-body">
+              <div class="step-head">
+                <h3>Train</h3>
+                <span class="step-tag">Avatar + beasts</span>
+              </div>
+              <p>Upgrade rig power, luck and pen slots. Raise avatar Jump and Speed, then train each beast to +80% income.</p>
+            </div>
+          </li>
+          <li class="step reveal">
+            <span class="step-index" aria-hidden="true">04</span>
+            <div class="step-body">
+              <div class="step-head">
+                <h3>Boss</h3>
+                <span class="step-tag">8 rotate weekly</span>
+              </div>
+              <p>Fling distance damages the weekly raid boss. When it falls, contributors earn roulette spins: coins, Shiny and Giant beasts.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============================== CAPTURES (crema) ============================== -->
+    <section class="section captures" aria-labelledby="captures-title">
+      <div class="wrap">
+        <header class="section-head section-head--split reveal">
+          <div>
+            <span class="kicker kicker--ink">In-game</span>
+            <h2 id="captures-title">Straight from the build.</h2>
+          </div>
+          <p>Unedited HUD captures from the in-development prototype: mobile-first controls, from the charge bar to the weekly roulette.</p>
+        </header>
+      </div>
+
+      <div class="captures-rail" data-stagger>
+        <figure class="capture reveal">
+          <div class="capture-frame">
+            <img src="../../assets/games/fling-ranch/game_hub.jpg" width="812" height="492" loading="lazy" decoding="async" alt="Fling Ranch HUD with the weekly boss bar, angle controls, Founder Gift banner and Charge button.">
+          </div>
+          <figcaption><span>01</span> The hub — fling controls, angle pad and the weekly boss bar</figcaption>
+        </figure>
+        <figure class="capture reveal">
+          <div class="capture-frame">
+            <img src="../../assets/games/fling-ranch/game_fling.jpg" width="812" height="492" loading="lazy" decoding="async" alt="A ragdoll beast lands at 191 studs and scores a Rare result on the fling field.">
+          </div>
+          <figcaption><span>02</span> A Rare landing — 191 studs on the field</figcaption>
+        </figure>
+        <figure class="capture reveal">
+          <div class="capture-frame">
+            <img src="../../assets/games/fling-ranch/game_boss.png" width="812" height="492" loading="lazy" decoding="async" alt="Weekly boss HUD showing a shared 1.5M HP bar with damage dealt by flings.">
+          </div>
+          <figcaption><span>03</span> Weekly boss HUD — every fling deals real damage</figcaption>
+        </figure>
+        <figure class="capture reveal">
+          <div class="capture-frame">
+            <img src="../../assets/games/fling-ranch/game_roulette.png" width="812" height="492" loading="lazy" decoding="async" alt="Weekly Roulette panel listing six prizes from coin rewards to a Shiny Epic and Giant Legendary beast.">
+          </div>
+          <figcaption><span>04</span> Weekly Roulette — six prizes, from coins to Giant beasts</figcaption>
+        </figure>
+        <figure class="capture reveal">
+          <div class="capture-frame">
+            <img src="../../assets/games/fling-ranch/game_pass.jpg" width="812" height="492" loading="lazy" decoding="async" alt="Royal Pass panel with 28-day XP progress and free reward tiers.">
+          </div>
+          <figcaption><span>05</span> Royal Pass — the 28-day free track</figcaption>
+        </figure>
+        <figure class="capture reveal">
+          <div class="capture-frame">
+            <img src="../../assets/games/fling-ranch/game_train.jpg" width="812" height="492" loading="lazy" decoding="async" alt="Training panel with Avatar and Beasts tabs, jump and speed upgrades, and items.">
+          </div>
+          <figcaption><span>06</span> Training — avatar stats and beast income</figcaption>
+        </figure>
+      </div>
+      <p class="captures-hint" aria-hidden="true">Swipe for more captures →</p>
+    </section>
+
+    <!-- ============================== STATEMENT ============================== -->
+    <section class="statement" aria-label="The world of Fling Ranch">
+      <div class="wrap" data-stagger>
+        <span class="kicker reveal">The world</span>
+        <p class="statement-quote reveal">Golden-hour ranch, wild ragdolls, and <em>a new best friend</em> every fling.</p>
+      </div>
+    </section>
+
+    <!-- ============================== WORLD / ISLAS ============================== -->
+    <section class="section world" id="world" aria-labelledby="world-title">
+      <div class="wrap">
+        <header class="section-head section-head--split reveal">
+          <div>
+            <span class="kicker">The world</span>
+            <h2 id="world-title">One golden hour.<br>Six places to be.</h2>
+          </div>
+          <p>Ranch, Lobby, Team Arena, Training Grounds, Coin Parkour and the Boss Gateway. Every zone lives on its own island in the same warm biome, linked by five portals from the Lobby.</p>
+        </header>
+
+        <div class="zones-grid" data-stagger>
+          <article class="zone-card reveal">
+            <div class="zone-head">
+              <h3>The Ranch</h3>
+              <span class="zone-tag">Home plot</span>
+            </div>
+            <p>Your own plot in a shared hub of eight. Fling, collect, upgrade and watch the pen fill up — online or offline.</p>
+            <ul class="zone-list" aria-label="Ranch details">
+              <li>16 plots</li>
+              <li>2 free ranches</li>
+              <li>Exhibit Ranch · +8 slots</li>
+            </ul>
+          </article>
+
+          <article class="zone-card reveal">
+            <div class="zone-head">
+              <h3>The Lobby</h3>
+              <span class="zone-tag">420 × 420 hub</span>
+            </div>
+            <p>A golden-hour plaza with five portals, a physical Hall of Fame and four walkable corners to explore between flings.</p>
+            <ul class="zone-list" aria-label="Lobby areas">
+              <li>Garden Grove</li>
+              <li>Mirror Pond</li>
+              <li>Lookout Terrace</li>
+              <li>Market nook</li>
+            </ul>
+          </article>
+
+          <article class="zone-card reveal">
+            <div class="zone-head">
+              <h3>Team Arena</h3>
+              <span class="zone-tag">Opt-in PvP</span>
+            </div>
+            <p>Four-round elemental duels. Bring a champion, wager one pet within its tier cap and climb the weekly ranking.</p>
+            <ul class="zone-list" aria-label="Arena details">
+              <li>4 rounds per match</li>
+              <li>7 elements</li>
+              <li>Pet wager</li>
+              <li>Weekly rank</li>
+            </ul>
+          </article>
+
+          <article class="zone-card reveal">
+            <div class="zone-head">
+              <h3>Training Grounds</h3>
+              <span class="zone-tag">Permanent progress</span>
+            </div>
+            <p>Spend coins on avatar Jump and Speed, unlock permanent items and raise each beast's income per second.</p>
+            <ul class="zone-list" aria-label="Training details">
+              <li>Jump &amp; Speed</li>
+              <li>10 levels each</li>
+              <li>Jump Boots</li>
+              <li>Lucky Charm</li>
+            </ul>
+          </article>
+
+          <article class="zone-card reveal">
+            <div class="zone-head">
+              <h3>Coin Parkour</h3>
+              <span class="zone-tag">Checkpoint circuit</span>
+            </div>
+            <p>A repeatable parkour run on its own island. Every checkpoint pays coins; a fall sends you back to your last gate, not home.</p>
+            <ul class="zone-list" aria-label="Parkour details">
+              <li>Ordered checkpoints</li>
+              <li>Finish bonus</li>
+              <li>Cooldown</li>
+            </ul>
+          </article>
+
+          <article class="zone-card reveal">
+            <div class="zone-head">
+              <h3>Boss Gateway</h3>
+              <span class="zone-tag">Weekly raid</span>
+            </div>
+            <p>Cross the gateway to face the week's mystical raid boss. Flings chip its shared HP pool and drop roulette spins for contributors.</p>
+            <ul class="zone-list" aria-label="Boss details">
+              <li>8 rotating bosses</li>
+              <li>1.5M HP cycle</li>
+              <li>Roulette spins</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== RARITY ============================== -->
+    <section class="section rarity" id="rarity" aria-labelledby="rarity-title">
+      <div class="wrap rarity-grid">
+        <div class="rarity-intro">
+          <div class="sticky reveal">
+            <span class="kicker">Rarity</span>
+            <h2 id="rarity-title">Distance is the dice.</h2>
+            <p>No paid rolls. The band comes from where the beast lands; one of 52 species rolls from that band, with a mutation on top.</p>
+            <div class="rarity-muts" aria-label="Possible mutations">
+              <span>Normal</span>
+              <span>Shiny · ×1.25 income</span>
+              <span>Giant · ×1.10 income</span>
+            </div>
+            <p class="note">Distances in studs, measured horizontally by the server. Charge, angle, wind and rig power all matter. The two Mythic species — Prismawing and Starhorn — live in the 650+ band.</p>
+          </div>
+        </div>
+
+        <ol class="rarity-list" data-stagger aria-label="Rarity bands by distance in studs">
+          <li class="rarity-row reveal" style="--band:#b8bca8;--pct:16%">
+            <span class="band">Common</span>
+            <span class="bar" aria-hidden="true"><i></i></span>
+            <span class="range">0–59</span>
+          </li>
+          <li class="rarity-row reveal" style="--band:#86d68f;--pct:28%">
+            <span class="band">Uncommon</span>
+            <span class="bar" aria-hidden="true"><i></i></span>
+            <span class="range">60–139</span>
+          </li>
+          <li class="rarity-row reveal" style="--band:#5fb0e0;--pct:42%">
+            <span class="band">Rare</span>
+            <span class="bar" aria-hidden="true"><i></i></span>
+            <span class="range">140–259</span>
+          </li>
+          <li class="rarity-row reveal" style="--band:#b07ce8;--pct:58%">
+            <span class="band">Epic</span>
+            <span class="bar" aria-hidden="true"><i></i></span>
+            <span class="range">260–419</span>
+          </li>
+          <li class="rarity-row reveal" style="--band:#ffd166;--pct:78%">
+            <span class="band">Legendary</span>
+            <span class="bar" aria-hidden="true"><i></i></span>
+            <span class="range">420–649</span>
+          </li>
+          <li class="rarity-row rarity-row--mythic reveal" style="--band:#ff6b57;--pct:100%">
+            <span class="band">Mythic</span>
+            <span class="bar" aria-hidden="true"><i></i></span>
+            <span class="range">650+</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============================== MODOS ============================== -->
+    <section class="section modes" id="modes" aria-labelledby="modes-title">
+      <div class="wrap">
+        <header class="section-head section-head--split reveal">
+          <div>
+            <span class="kicker">More ways to play</span>
+            <h2 id="modes-title">Pick your chaos.</h2>
+          </div>
+          <p>Beyond the ranch: PvP, parkour, trading and legendary eggs are all in the current build — opt-in, server-authoritative and sized for a small server.</p>
+        </header>
+
+        <div class="modes-grid" data-stagger>
+          <article class="mode-card reveal">
+            <span class="mode-num" aria-hidden="true">01</span>
+            <h3>Team Arena PvP</h3>
+            <p>Four-round elemental duels. Bring a champion, wager one pet within its tier cap and climb the weekly ranking.</p>
+            <ul class="mode-facts">
+              <li>4 rounds per match</li>
+              <li>Pet wager with tier cap</li>
+              <li>Weekly ranking</li>
+            </ul>
+          </article>
+
+          <article class="mode-card reveal">
+            <span class="mode-num" aria-hidden="true">02</span>
+            <h3>Coin Parkour</h3>
+            <p>A repeatable checkpoint circuit on its own island. Every gate pays coins; falling sends you back to your last checkpoint.</p>
+            <ul class="mode-facts">
+              <li>Rewards per checkpoint</li>
+              <li>Finish bonus</li>
+              <li>Cooldown per player</li>
+            </ul>
+          </article>
+
+          <article class="mode-card reveal">
+            <span class="mode-num" aria-hidden="true">03</span>
+            <h3>Safe Trading</h3>
+            <p>Trade pets, coins and eggs face to face. Offers use double confirmation and an atomic swap, so nobody gets scammed mid-deal.</p>
+            <ul class="mode-facts">
+              <li>Pet + coin + egg offers</li>
+              <li>Double confirmation</li>
+              <li>Anti-dupe swap</li>
+            </ul>
+          </article>
+
+          <article class="mode-card reveal">
+            <span class="mode-num" aria-hidden="true">04</span>
+            <h3>Legendary Eggs</h3>
+            <p>Buy a guaranteed Legendary roll for 100,000 coins, or take your chances on the daily egg roulette.</p>
+            <ul class="mode-facts">
+              <li>100,000 coins per egg</li>
+              <li>3 welcome spins</li>
+              <li>Resets every 24h</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== RANCH ============================== -->
+    <section class="section ranch" id="ranch" aria-labelledby="ranch-title">
+      <div class="wrap split">
+        <figure class="split-media reveal">
+          <img src="../../assets/games/fling-ranch/game_train.jpg" width="812" height="492" loading="lazy" decoding="async" alt="Training panel with Avatar and Beasts tabs, jump and speed upgrades, and items.">
+          <figcaption>In-game · training panel</figcaption>
+        </figure>
+        <div class="split-copy reveal">
+          <span class="kicker">Your ranch</span>
+          <h2 id="ranch-title">Train the avatar.<br>Train the beasts.</h2>
+          <p>Spend coins on permanent progress, not on rolls. Upgrades raise rig power, luck and pen slots; training makes every slot count.</p>
+          <ul class="checks">
+            <li>Upgrades: rig power, luck and pen slots.</li>
+            <li>Avatar Jump and Speed, 10 levels each.</li>
+            <li>Beast training up to +80% income at Lv10.</li>
+            <li>Two free ranches across 16 plots; Exhibit Ranch adds 8 slots.</li>
+          </ul>
+          <div class="mini-stats">
+            <div><strong>+80%</strong><span>beast income at Lv10</span></div>
+            <div><strong>16</strong><span>plots across the hub</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== BOSS ============================== -->
+    <section class="section boss" id="boss" aria-labelledby="boss-title">
+      <div class="wrap split split--reverse">
+        <figure class="split-media reveal">
+          <img src="../../assets/games/fling-ranch/game_roulette.png" width="812" height="492" loading="lazy" decoding="async" alt="Weekly Roulette panel listing coin prizes and Shiny and Giant beast rewards.">
+          <figcaption>In-game · weekly roulette</figcaption>
+        </figure>
+        <div class="split-copy reveal">
+          <span class="kicker">Weekly raid</span>
+          <h2 id="boss-title">Eight bosses. One a week.</h2>
+          <p>Every UTC week a different mystical raid boss takes the field: Volcanus, Krakarios, Terragor, Tempestus, Frostbane, Astralis, Umbralis and Meghalith. Fling distance becomes damage — the server does the math.</p>
+          <ul class="checks">
+            <li>1.5M HP weekly cycle, built as a collective goal.</li>
+            <li>Contributors earn roulette spins when the boss falls.</li>
+            <li>Six prizes: coins, a Shiny Epic or a Giant Legendary beast.</li>
+            <li>Royal Pass free track runs alongside the boss.</li>
+          </ul>
+          <div class="mini-stats">
+            <div><strong>8</strong><span>raid bosses in rotation</span></div>
+            <div><strong>1.5M</strong><span>weekly boss HP</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== FOUNDER GIFT (banda dorada) ============================== -->
+    <section class="founder" aria-labelledby="founder-title">
+      <div class="wrap founder-grid">
+        <div class="founder-copy reveal">
+          <span class="badge">Founder gift</span>
+          <h2 id="founder-title">An update gift for early players.</h2>
+          <p>Join before launch and start with <strong>500 coins</strong>, a free pair of <strong>Jump Boots</strong>, and the <strong>FOUNDER</strong> badge on your HUD.</p>
+          <div class="founder-cta">
+            <a class="btn btn-ink btn-lg" data-link="game" data-empty-href="#community" data-empty-label="Get the Founder Gift" data-ready-label="Play on Roblox" href="#community">Get the Founder Gift</a>
+            <span class="founder-fine">Granted once per account by the server.</span>
+          </div>
+        </div>
+
+        <div class="founder-pass reveal" role="img" aria-label="Founder Pass: 500 starter coins, free Jump Boots and the FOUNDER HUD badge, granted once per account before launch.">
+          <div class="pass-top">
+            <img class="pass-seal" src="../../assets/games/fling-ranch/icon_v2_emblem_512.png" alt="" width="512" height="512" loading="lazy" decoding="async">
+            <div class="pass-title">
+              <span>Early access</span>
+              <strong>Founder Pass</strong>
+            </div>
+            <span class="pass-stamp" aria-hidden="true">No. 001</span>
+          </div>
+          <div class="pass-rows">
+            <div><span>Starter coins</span><strong>500</strong></div>
+            <div><span>Jump Boots</span><strong>Free</strong></div>
+            <div><span>HUD badge</span><strong>FOUNDER</strong></div>
+          </div>
+          <p class="pass-foot">Before launch · once per account</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== COMMUNITY ============================== -->
+    <section class="section community" id="community" aria-labelledby="community-title">
+      <div class="wrap">
+        <header class="section-head section-head--split reveal">
+          <div>
+            <span class="kicker">Community</span>
+            <h2 id="community-title">Build the ranch together.</h2>
+          </div>
+          <p>Group members get +10% income when the group goes live. Playtest invites, dev clips and weekly boss runs land on social first — channels unlock here as they open.</p>
+        </header>
+
+        <ul class="community-list" data-stagger>
+          <li class="reveal">
+            <a class="community-row" data-link="group" href="#">
+              <span class="row-num" aria-hidden="true">01</span>
+              <span class="row-main">
+                <span class="row-kicker">Roblox</span>
+                <h3 class="row-title">Community</h3>
+                <span class="row-desc">+10% income, group events and the weekly boss.</span>
+              </span>
+              <span class="row-end">
+                <span class="soon">Coming soon</span>
+                <span class="row-arrow" aria-hidden="true">↗</span>
+              </span>
+            </a>
+          </li>
+          <li class="reveal">
+            <a class="community-row" data-link="discord" href="#">
+              <span class="row-num" aria-hidden="true">02</span>
+              <span class="row-main">
+                <span class="row-kicker">Discord</span>
+                <h3 class="row-title">Playtest</h3>
+                <span class="row-desc">Bugs, feedback and the first playtest invites.</span>
+              </span>
+              <span class="row-end">
+                <span class="soon">Coming soon</span>
+                <span class="row-arrow" aria-hidden="true">↗</span>
+              </span>
+            </a>
+          </li>
+          <li class="reveal">
+            <a class="community-row" data-link="tiktok" href="#">
+              <span class="row-num" aria-hidden="true">03</span>
+              <span class="row-main">
+                <span class="row-kicker">TikTok</span>
+                <h3 class="row-title">Dev clips</h3>
+                <span class="row-desc">Fling fails, rare hunts and 20-second updates.</span>
+              </span>
+              <span class="row-end">
+                <span class="soon">Coming soon</span>
+                <span class="row-arrow" aria-hidden="true">↗</span>
+              </span>
+            </a>
+          </li>
+          <li class="reveal">
+            <a class="community-row" data-link="instagram" href="#">
+              <span class="row-num" aria-hidden="true">04</span>
+              <span class="row-main">
+                <span class="row-kicker">Instagram</span>
+                <h3 class="row-title">Reels</h3>
+                <span class="row-desc">The same vertical clips, plus ranch stills.</span>
+              </span>
+              <span class="row-end">
+                <span class="soon">Coming soon</span>
+                <span class="row-arrow" aria-hidden="true">↗</span>
+              </span>
+            </a>
+          </li>
+          <li class="reveal">
+            <a class="community-row" data-link="youtube" href="#">
+              <span class="row-num" aria-hidden="true">05</span>
+              <span class="row-main">
+                <span class="row-kicker">YouTube</span>
+                <h3 class="row-title">Shorts &amp; devlogs</h3>
+                <span class="row-desc">Short clips and longer build walkthroughs.</span>
+              </span>
+              <span class="row-end">
+                <span class="soon">Coming soon</span>
+                <span class="row-arrow" aria-hidden="true">↗</span>
+              </span>
+            </a>
+          </li>
+        </ul>
+        <p class="note reveal">No paid random items. No selling distance or rarity. The premium track stays locked while the game is in development.</p>
+
+        <div class="community-share reveal">
+          <p><strong>Help fill the first server.</strong> Share Fling Ranch with a friend who would chase a Mythic.</p>
+          <button class="btn btn-outline" type="button" data-share>Share Fling Ranch</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== ROADMAP ============================== -->
+    <section class="section roadmap" id="roadmap" aria-labelledby="roadmap-title">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <span class="kicker">Roadmap</span>
+          <h2 id="roadmap-title">Where the ranch is going.</h2>
+        </header>
+        <ol class="timeline" data-stagger>
+          <li class="reveal">
+            <span class="tl-node" aria-hidden="true"></span>
+            <span class="tl-when">Now</span>
+            <h3>Playable prototype</h3>
+            <p>Fling, 52 species, PvP arena, Coin Parkour, safe trading, 8 raid bosses, Royal Pass and the expanded Lobby are in the current build.</p>
+          </li>
+          <li class="reveal">
+            <span class="tl-node" aria-hidden="true"></span>
+            <span class="tl-when">Next</span>
+            <h3>First public playtest</h3>
+            <p>Community group, social channels and invites open to the first ranchers. The Founder Gift waits for early players.</p>
+          </li>
+          <li class="reveal">
+            <span class="tl-node" aria-hidden="true"></span>
+            <span class="tl-when">Later</span>
+            <h3>Public launch on Roblox</h3>
+            <p>More species, seasonal events and a global leaderboard as the ranch grows.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============================== FAQ ============================== -->
+    <section class="section faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap faq-grid">
+        <div class="faq-intro">
+          <div class="sticky reveal">
+            <span class="kicker">FAQ</span>
+            <h2 id="faq-title">Good questions.</h2>
+            <p>Still curious? The community channels are where playtest links and dev updates land first.</p>
+          </div>
+        </div>
+        <div class="faq-list reveal">
+          <details>
+            <summary>Is Fling Ranch free?</summary>
+            <p>Yes. The game is free to play, and purchases are not enabled while it is in development.</p>
+          </details>
+          <details>
+            <summary>When can I play?</summary>
+            <p>Not yet. The prototype is in development and not published on Roblox. The first public playtest opens soon — follow the community channels for the invite.</p>
+          </details>
+          <details>
+            <summary>Does it work on mobile?</summary>
+            <p>Yes. The HUD, buttons and fling controls are designed mobile-first, then scaled to tablet and desktop.</p>
+          </details>
+          <details>
+            <summary>How many species are there?</summary>
+            <p>52 across six rarity bands, from Common up to two Mythic species: Prismawing and Starhorn. Shiny and Giant mutations roll on top.</p>
+          </details>
+          <details>
+            <summary>Is it pay-to-win?</summary>
+            <p>No. Distance and rarity come from skill and physics, not purchases. There are no paid random rolls, and the premium track is locked during development.</p>
+          </details>
+          <details>
+            <summary>What is the Founder Gift?</summary>
+            <p>Early players get 500 coins, a free pair of Jump Boots and a FOUNDER badge. It is granted once per account by the server before launch.</p>
+          </details>
+          <details>
+            <summary>Is trading or PvP safe for kids?</summary>
+            <p>Both are opt-in and server-authoritative. Trading uses fixed appraisal, double confirmation and atomic swaps — no free-for-all item swaps. PvP is four-round Team Arena with a wager cap.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================== FOOTER ============================== -->
+  <footer class="site-footer">
+    <div class="wrap footer-cta reveal">
+      <h2>See you at the ranch.</h2>
+      <div class="footer-cta-actions">
+        <a class="btn btn-gold btn-lg" data-link="game" data-empty-href="#community" data-empty-label="Play on Roblox — coming soon" data-ready-label="Play on Roblox" href="#community">Play on Roblox — coming soon</a>
+        <a class="btn btn-outline btn-lg" href="../../">More from Rockyet Games</a>
+      </div>
+    </div>
+
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <img src="../../assets/games/fling-ranch/logo_v2.svg" alt="" width="36" height="36" loading="lazy" decoding="async">
+        <div><strong>Fling Ranch</strong><span>Ragdoll Beasts</span></div>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#loop">The loop</a>
+        <a href="#world">World</a>
+        <a href="#rarity">Rarity</a>
+        <a href="#modes">Modes</a>
+        <a href="#boss">Boss</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <p class="footer-copy">Fling. Collect. Train. A mobile-first Roblox ranch in development by Rockyet Games.</p>
+      <small class="footer-legal">© <span id="year">2026</span> Fling Ranch · Rockyet Games. Not affiliated with Roblox Corporation.</small>
+    </div>
+
+    <div class="footer-wordmark" aria-hidden="true">Fling Ranch</div>
+  </footer>
+
+  <script src="../../assets/js/config.js"></script>
+  <script src="../../assets/js/core.js"></script>
+</body>
+</html>
