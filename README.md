@@ -59,7 +59,8 @@ window.ROCKYET = {
 │   │   └── hub.js                # GSAP + ScrollTrigger + Lenis (solo en el hub)
 │   ├── vendor/                   # gsap.min.js, ScrollTrigger.min.js, lenis.min.js (vendoreados)
 │   ├── brand/                    # Logo/favicon del estudio (SVG)
-│   └── games/fling-ranch/        # Key arts, capturas in-game, logo, iconos, favicon del juego
+│   └── games/fling-ranch/        # Key arts, banners sociales, logo, iconos, favicon y capturas del juego
+├── docs/banners/                 # Plantilla compositora de banners + guía de prompts/medidas
 ├── tests/site.test.mjs           # Chequeos offline sin dependencias
 ├── .github/workflows/deploy.yml  # test → deploy a GitHub Pages
 └── README.md
