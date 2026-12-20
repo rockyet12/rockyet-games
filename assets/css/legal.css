@@ -1,0 +1,126 @@
+/* ==========================================================================
+   ROCKYET GAMES — páginas legales (Privacy, Cookies, Terms)
+   Hereda tokens, header, footer y botones de base.css.
+   Misma estética "Neon Vineyard" (negro, morado vino, verde neón y rojo).
+   ========================================================================== */
+
+.legal-hero {
+  position: relative;
+  padding: clamp(2.5rem, 6vw, 4.5rem) 0 clamp(1.5rem, 3vw, 2.5rem);
+  border-bottom: 1px solid var(--line-soft);
+  background:
+    radial-gradient(60rem 30rem at 85% -20%, rgba(140, 255, 63, 0.07), transparent 60%),
+    radial-gradient(46rem 28rem at -5% 10%, rgba(111, 33, 73, 0.3), transparent 65%);
+}
+
+.legal-hero .kicker { margin-bottom: 1rem; }
+
+.legal-hero h1 {
+  font-size: clamp(2.6rem, 7vw, 5rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+.legal-hero h1 em { font-style: italic; color: var(--gold); }
+
+.legal-hero p.lede {
+  margin: 1.25rem 0 0;
+  max-width: 46rem;
+  color: var(--cream-dim);
+  font-size: 1.02rem;
+  line-height: 1.65;
+}
+
+.legal-updated {
+  margin-top: 1.5rem;
+  color: rgba(246, 241, 255, 0.6);
+  font-size: 0.76rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.legal-page { padding-block: clamp(2.5rem, 5vw, 4rem) clamp(4rem, 8vw, 7rem); }
+
+.legal-layout { display: grid; gap: clamp(2rem, 4vw, 3.5rem); }
+
+.legal-toc {
+  align-self: start;
+  padding: 1.25rem 1.4rem;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: rgba(246, 241, 255, 0.03);
+}
+.legal-toc strong {
+  display: block;
+  margin-bottom: 0.75rem;
+  color: var(--gold);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.legal-toc ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
+.legal-toc a {
+  display: inline-block;
+  padding: 0.2rem 0;
+  color: var(--cream-dim);
+  font-size: 0.86rem;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.legal-toc a:hover { color: var(--gold); }
+
+.legal-body { max-width: 48rem; }
+.legal-body > section + section { margin-top: clamp(2rem, 4vw, 2.75rem); }
+.legal-body h2 {
+  margin: 0 0 0.9rem;
+  font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.legal-body h3 {
+  margin: 1.6rem 0 0.5rem;
+  font-size: 1.08rem;
+  letter-spacing: -0.01em;
+}
+.legal-body p, .legal-body li {
+  color: var(--cream-dim);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+.legal-body p + p { margin-top: 0.85rem; }
+.legal-body ul { margin: 0.85rem 0 0; padding-left: 1.2rem; display: grid; gap: 0.45rem; }
+.legal-body li::marker { color: var(--gold); }
+.legal-body a { color: var(--gold-soft); text-decoration-color: rgba(140, 255, 63, 0.45); text-underline-offset: 3px; }
+.legal-body a:hover { color: var(--gold); }
+.legal-body strong { color: var(--cream); font-weight: 600; }
+
+.legal-callout {
+  margin: 0 0 1.5rem;
+  padding: 1.2rem 1.4rem;
+  border-radius: 16px;
+  border: 1px solid var(--line-gold);
+  background: rgba(140, 255, 63, 0.06);
+  color: var(--cream);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+.legal-callout strong { color: var(--gold); }
+
+.legal-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--cream-dim);
+}
+.legal-footer-links a { color: var(--cream-dim); text-decoration: none; }
+.legal-footer-links a:hover { color: var(--gold); }
+
+@media (min-width: 980px) {
+  .legal-layout {
+    grid-template-columns: 220px minmax(0, 1fr);
+    align-items: start;
+  }
+  .legal-toc { position: sticky; top: calc(var(--header-h) + 1.5rem); }
+}
