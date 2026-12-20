@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'; frame-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com">
   <title>Fling Ranch: Ragdoll Beasts — Coming soon on Roblox</title>
-  <script>document.documentElement.classList.add("js");</script>
+  <script src="../../assets/js/boot.js"></script>
   <meta name="description" content="Fling a ragdoll beast across the ranch and let distance decide its rarity. 52 species, 6 rarity bands, 4-round PvP, Coin Parkour, safe trading and 8 weekly raid bosses — coming soon to Roblox.">
   <meta name="theme-color" content="#07060a">
   <meta name="color-scheme" content="dark">
@@ -367,32 +369,32 @@
         </div>
 
         <ol class="rarity-list" data-stagger aria-label="Rarity bands by distance in studs">
-          <li class="rarity-row reveal" style="--band:#b3abc4;--pct:16%">
+          <li class="rarity-row rarity-row--common reveal">
             <span class="band">Common</span>
             <span class="bar" aria-hidden="true"><i></i></span>
             <span class="range">0–59</span>
           </li>
-          <li class="rarity-row reveal" style="--band:#8cff3f;--pct:28%">
+          <li class="rarity-row rarity-row--uncommon reveal">
             <span class="band">Uncommon</span>
             <span class="bar" aria-hidden="true"><i></i></span>
             <span class="range">60–139</span>
           </li>
-          <li class="rarity-row reveal" style="--band:#b07ce8;--pct:42%">
+          <li class="rarity-row rarity-row--rare reveal">
             <span class="band">Rare</span>
             <span class="bar" aria-hidden="true"><i></i></span>
             <span class="range">140–259</span>
           </li>
-          <li class="rarity-row reveal" style="--band:#e05bd6;--pct:58%">
+          <li class="rarity-row rarity-row--epic reveal">
             <span class="band">Epic</span>
             <span class="bar" aria-hidden="true"><i></i></span>
             <span class="range">260–419</span>
           </li>
-          <li class="rarity-row reveal" style="--band:#ff5d78;--pct:78%">
+          <li class="rarity-row rarity-row--legendary reveal">
             <span class="band">Legendary</span>
             <span class="bar" aria-hidden="true"><i></i></span>
             <span class="range">420–649</span>
           </li>
-          <li class="rarity-row rarity-row--mythic reveal" style="--band:#ff3355;--pct:100%">
+          <li class="rarity-row rarity-row--mythic reveal">
             <span class="band">Mythic</span>
             <span class="bar" aria-hidden="true"><i></i></span>
             <span class="range">650+</span>
@@ -730,6 +732,9 @@
         <a href="#modes">Modes</a>
         <a href="#boss">Boss</a>
         <a href="#faq">FAQ</a>
+        <a href="../../privacy.html">Privacy</a>
+        <a href="../../cookies.html">Cookies</a>
+        <a href="../../terms.html">Terms</a>
       </nav>
       <p class="footer-copy">Fling. Collect. Train. A mobile-first Roblox ranch in development by Rockyet Games.</p>
       <small class="footer-legal">© <span id="year">2026</span> Fling Ranch · Rockyet Games. Not affiliated with Roblox Corporation.</small>

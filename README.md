@@ -11,6 +11,9 @@ Sitio estático de promoción para el estudio **Rockyet Games** y su primer jueg
 | `/` | Hub de estudio: hero animado, juego destacado, estantería de títulos, estudio, devlog y comunidad. | Presentar el estudio y empujar al jugador a explorar Fling Ranch y seguir los canales sociales. |
 | `/games/fling-ranch/` | Landing completa del juego: loop, capturas reales, mundo/islas, rareza, modos, rancho, jefe semanal, Founder Gift, roadmap y FAQ. | Convertir visitas en interesados: jugar cuando salga (CTA configurable) y compartir. |
 | `/404.html` | Página de error on-brand. | Devolver al visitante al hub o al juego. |
+| `/privacy.html` | Política de privacidad (en inglés). | Explicar con honestidad que no hay analítica/cookies y qué terceros intervienen (GitHub Pages, Google Fonts, links externos). |
+| `/cookies.html` | Política de cookies (en inglés). | Documentar que el sitio no setea cookies ni storage y por qué no hay banner de consentimiento. |
+| `/terms.html` | Términos de uso del sitio promocional. | Cubrir contenido "coming soon", links de terceros, propiedad intelectual y no afiliación con Roblox. |
 | `sitemap.xml` / `robots.txt` | SEO técnico para indexación. | Aparecer en búsquedas y previews. |
 
 Todo apunta a un estado **Coming soon** real: los links que todavía no existen quedan vacíos en `assets/js/config.js` y la interfaz muestra el badge “Coming soon” sin romper la navegación.
@@ -37,6 +40,7 @@ window.ROCKYET = {
 
 - Los botones y filas usan `data-link="game"`, `data-link="discord"`, etc.
 - Si el link tiene URL: se activa, abre en pestaña nueva (para `http(s)`) y cambia al texto de `data-ready-label` (por ejemplo “Play on Roblox”).
+- Seguridad: `core.js` valida cada URL antes de usarla — solo acepta `https://` para links externos y un email básico para `email` (se prefija `mailto:`). Cualquier otro valor (`javascript:`, `data:`, `http://`, comillas, etc.) se descarta y el elemento queda en “Coming soon”.
 - Si está vacío: usa `data-empty-href` + `data-empty-label` para seguir funcionando como ancla o ir a Community; las filas sociales quedan deshabilitadas con el chip **Coming soon**.
 - No hace falta build ni deploy manual: con hacer push a `main`, GitHub Actions corre los tests y publica.
 
@@ -46,16 +50,20 @@ window.ROCKYET = {
 .
 ├── index.html                    # Hub de estudio (GSAP + Lenis)
 ├── games/fling-ranch/index.html  # Página del juego
-├── 404.html
+├── 404.html                      # Error on-brand (rutas absolutas /rockyet-games/)
+├── privacy.html / cookies.html / terms.html  # Páginas legales
 ├── robots.txt / sitemap.xml
 ├── assets/
 │   ├── css/
 │   │   ├── base.css              # Tokens, reset, header, footer, botones, comunidad, toast
 │   │   ├── hub.css               # Hero animado, juego destacado, estantería, estudio, devlog
-│   │   └── game.css              # Secciones de la landing del juego
+│   │   ├── game.css              # Secciones de la landing del juego
+│   │   ├── legal.css             # Layout de las páginas legales
+│   │   └── error.css             # Estilos de la 404 (antes inline)
 │   ├── js/
 │   │   ├── config.js             # Links configurables (window.ROCKYET) — comentarios en español
-│   │   ├── core.js               # Links "coming soon", menú, reveal, contadores, compartir
+│   │   ├── boot.js               # Clase .js temprana (externalizada para CSP sin inline scripts)
+│   │   ├── core.js               # Links "coming soon", sanitización de URLs, menú, reveal, contadores, compartir
 │   │   └── hub.js                # GSAP + ScrollTrigger + Lenis (solo en el hub)
 │   ├── vendor/                   # gsap.min.js, ScrollTrigger.min.js, lenis.min.js (vendoreados)
 │   ├── brand/                    # Logo/favicon del estudio (SVG)
@@ -78,6 +86,24 @@ window.ROCKYET = {
 8. **Accesibilidad y rendimiento.** Skip link, focus visible, alt descriptivo, `width`/`height` en imágenes, `loading="lazy"` fuera del hero, `prefers-reduced-motion` cubierto, sin fuentes de UI externas salvo Google Fonts con fallback del sistema.
 9. **Tests sin red y sin dependencias.** `node --test tests/site.test.mjs` valida archivos, assets, anclas, links de config, OG/SEO, JSON-LD, vendors y que no queden placeholders. Solo lee disco: offline, determinístico y rápido.
 10. **CI como puerta de calidad.** GitHub Actions corre los tests antes de cada deploy; si fallan, no publica. El deploy usa el flujo oficial de Pages (artifact + `deploy-pages`) y staged solo con los archivos del sitio.
+
+## Seguridad y privacidad en un hosting estático
+
+GitHub Pages no permite cabeceras HTTP propias, así que el hardening vive en el HTML:
+
+- **CSP por `<meta http-equiv="Content-Security-Policy">`** en todas las páginas: `default-src 'self'`; `script-src 'self'` (sin `unsafe-inline` ni `unsafe-eval`); `style-src 'self' https://fonts.googleapis.com` (sin `unsafe-inline`); `font-src https://fonts.gstatic.com`; `img-src 'self' data:` (para el ruido SVG de `base.css`); `connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com`; `object-src 'none'`; `frame-src 'none'`; `base-uri 'self'`; `form-action 'none'`.
+  - Por eso **no hay scripts inline**: `document.documentElement.classList.add("js")` vive en `assets/js/boot.js` y el JSON-LD (`type="application/ld+json"`) no se ejecuta ni lo bloquea CSP.
+  - Tampoco hay `<style>` ni atributos `style="..."` inline: los estilos de la 404 están en `assets/css/error.css` y las bandas de rareza usan clases `.rarity-row--*` en `game.css` (los `style.setProperty` de `core.js`/`hub.js` son CSSOM y sí funcionan bajo CSP).
+  - `frame-ancestors`, `X-Frame-Options` y `Permissions-Policy` no se pueden aplicar por meta ni por headers en GitHub Pages; si algún día hay hosting con headers, agregarlos ahí.
+  - Nota sobre vendors: GSAP/ScrollTrigger manipulan estilos por CSSOM (`el.style`, `cssText`), permitido bajo CSP. ScrollTrigger además intenta `setAttribute("style", "")` sobre un div temporal de medición: con esta CSP el navegador lo bloquea y puede registrar una violación benigna en consola, pero la limpieza sigue con `removeAttribute("style")` y las animaciones funcionan. Se prefirió no parchear el vendor; si molesta el ruido, se puede exceptuar con `style-src-attr 'unsafe-inline'` (no recomendado) o esperar una versión de ScrollTrigger que no use ese atributo.
+  - Verificación hecha en este repo: `node --test` (offline) + serve estático con `curl` bajo `/rockyet-games/` + chequeo unitario del sanitizador de `core.js`. No había navegador headless disponible en el entorno para inspeccionar violaciones CSP en runtime; conviene una pasada manual en DevTools → Console/Network al desplegar.
+  - Si se configura un formulario propio (waitlist embebida) o una fuente/estilo extra, hay que ampliar la CSP en el mismo cambio.
+- **`<meta name="referrer" content="strict-origin-when-cross-origin">`** en todas las páginas.
+- **Links externos**: `core.js` agrega `target="_blank"` + `rel="noopener noreferrer"` a las URLs configuradas y refuerza `rel` en cualquier `a[target="_blank"]` (incluidos los links de las páginas legales).
+- **Sanitización de config**: solo `https://` y emails válidos; valores raros caen a “Coming soon”. No se usa `innerHTML`/`insertAdjacentHTML`/`eval` en ningún JS del sitio.
+- **Cookies/consentimiento**: el sitio no usa cookies, `localStorage`, `sessionStorage` ni analítica, así que no hay banner; está documentado en `cookies.html` y `privacy.html`. Si se agrega analítica real, hay que sumar consentimiento condicionado y actualizar ambas páginas + tests.
+- **404**: se sirve para cualquier ruta inexistente (incluidas rutas profundas), por eso sus assets y links usan el base path absoluto `/rockyet-games/`.
+- **Recursos externos**: solo Google Fonts (con fallback del sistema) y los links de salida configurados en `config.js`. Los vendors de animación son locales.
 
 ## Correr localmente
 
@@ -102,7 +128,7 @@ Sin `npm install`, sin red, sin escritura a disco.
 Cada push a `main` dispara `.github/workflows/deploy.yml`:
 
 1. `test` corre el chequeo de integridad con Node 22.
-2. `deploy` prepara `_site/` con `index.html`, `404.html`, `robots.txt`, `sitemap.xml`, `assets/` y `games/`, y publica en GitHub Pages.
+2. `deploy` prepara `_site/` con `index.html`, `404.html`, `privacy.html`, `cookies.html`, `terms.html`, `robots.txt`, `sitemap.xml`, `assets/` y `games/`, y publica en GitHub Pages.
 
 Para activar Pages en un repo nuevo: Settings → Pages → Source: **GitHub Actions** (o `gh api repos/<owner>/<repo>/pages -X POST -f build_type=workflow`).
 
@@ -111,6 +137,9 @@ Para activar Pages en un repo nuevo: Settings → Pages → Source: **GitHub Act
 - **Publicar en Roblox** → llenar `links.game` en `config.js`; los CTA cambian solos a “Play on Roblox”.
 - **Abrir redes/community** → llenar los links en `config.js`; las filas dejan de mostrar “Coming soon”.
 - **Agregar un juego nuevo** → sumar una card en la estantería de `index.html` (`.game-card`), su carpeta en `games/<slug>/index.html`, el link en `sitemap.xml` y una entrada en `tests/site.test.mjs` si querés validarlo.
+- **Activar el email de contacto o una waitlist** → llenar `links.email` / `links.waitlist` en `config.js` (https o email válido), agregar el link/CTA en la página que corresponda y actualizar el texto de contacto en `privacy.html`/`terms.html` (hoy dicen honestamente que todavía no hay email publicado). Si la waitlist es un formulario embebido, actualizar la CSP (`form-action`/`frame-src`) y la política de privacidad.
+- **Agregar analítica o cookies** → primero consentimiento condicionado (banner), actualizar `privacy.html` + `cookies.html` y los tests de `site.test.mjs` que hoy detectan cualquier tag de tracking no declarado.
+- **Cambiar de hosting** → si el nuevo hosting permite headers HTTP, mover la CSP a headers reales (agregando `frame-ancestors`/`X-Frame-Options`) y revisar el base path de la 404.
 - **Cambiar el dominio** → actualizar `canonical`, `og:url`, `og:image`, `twitter:image`, `siteUrl`, `robots.txt` y `sitemap.xml`.
 - **Cambiar nombre del estudio** → `config.js`, header/footer de ambas páginas, `assets/brand/` y metadatos.
 

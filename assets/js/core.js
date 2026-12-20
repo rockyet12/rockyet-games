@@ -31,13 +31,33 @@
 
   // ---------------------------------------------------------------------------
   // Links configurables: si no hay URL, la fila/tarjeta queda "Coming soon".
+  // Seguridad: config.js es local, pero las URLs se validan igual (allowlist):
+  // solo https:// para links externos y un email básico para mailto:. Cualquier
+  // valor raro (javascript:, data:, vbscript:, rutas, comillas...) se descarta
+  // y el elemento cae al estado "Coming soon".
   // ---------------------------------------------------------------------------
+  const SAFE_HTTPS_URL = /^https:\/\/[^\s"'<>\\]+$/i;
+  const SAFE_EMAIL = /^[^\s@<>"'\\]+@[^\s@<>"'\\]+\.[^\s@<>"'\\]+$/;
+
+  const normalizeLink = (key, raw) => {
+    const value = typeof raw === "string" ? raw.trim() : "";
+    if (!value) return "";
+    if (key === "email") {
+      const address = value.replace(/^mailto:/i, "").trim();
+      return SAFE_EMAIL.test(address) ? `mailto:${address}` : "";
+    }
+    if (!SAFE_HTTPS_URL.test(value)) return "";
+    try {
+      const parsed = new URL(value);
+      return parsed.protocol === "https:" ? value : "";
+    } catch {
+      return "";
+    }
+  };
+
   document.querySelectorAll("[data-link]").forEach((el) => {
     const key = el.dataset.link;
-    let url = typeof config[key] === "string" ? config[key].trim() : "";
-    if (key === "email" && url && !url.startsWith("mailto:")) {
-      url = `mailto:${url}`;
-    }
+    const url = normalizeLink(key, config[key]);
     const isAnchor = el.tagName === "A";
 
     if (url) {
@@ -69,6 +89,15 @@
       el.setAttribute("aria-disabled", "true");
       el.classList.add("is-disabled");
     }
+  });
+
+  // Defensa extra: cualquier enlace externo que abra en pestaña nueva (hoy o
+  // en el futuro) recibe siempre rel="noopener noreferrer".
+  document.querySelectorAll('a[target="_blank"]').forEach((a) => {
+    const rel = new Set((a.getAttribute("rel") || "").split(/\s+/).filter(Boolean));
+    rel.add("noopener");
+    rel.add("noreferrer");
+    a.setAttribute("rel", [...rel].join(" "));
   });
 
   // ---------------------------------------------------------------------------

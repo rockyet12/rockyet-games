@@ -464,6 +464,15 @@
   text-align: right;
   white-space: nowrap;
 }
+/* Bandas de rareza: color y ancho de barra como clases (antes style inline)
+   para cumplir una CSP sin 'unsafe-inline'. Mismos valores que el diseño original. */
+.rarity-row--common { --band: #b3abc4; --pct: 16%; }
+.rarity-row--uncommon { --band: #8cff3f; --pct: 28%; }
+.rarity-row--rare { --band: #b07ce8; --pct: 42%; }
+.rarity-row--epic { --band: #e05bd6; --pct: 58%; }
+.rarity-row--legendary { --band: #ff5d78; --pct: 78%; }
+.rarity-row--mythic { --band: #ff3355; --pct: 100%; }
+
 .rarity-row--mythic .bar i { box-shadow: 0 0 20px rgba(255, 51, 85, 0.55); }
 .rarity-row--mythic .band::after { content: " ✦"; font-size: 0.62em; vertical-align: 0.2em; }
 

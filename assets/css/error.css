@@ -1,0 +1,23 @@
+/* ==========================================================================
+   ROCKYET GAMES — página 404
+   Estilos propios del error on-brand. Movidos desde <style> inline en 404.html
+   para poder aplicar una CSP sin 'unsafe-inline'.
+   ========================================================================== */
+.error-page {
+  /* Antes era 100svh; ahora hay footer debajo, así que se deja ~100svh en total. */
+  min-height: clamp(32rem, 76svh, 56rem);
+  display: grid;
+  place-items: center;
+  padding: clamp(2rem, 6vw, 4rem) var(--gutter);
+  text-align: center;
+}
+.error-page .wrap { display: grid; justify-items: center; gap: 1.25rem; }
+.error-page img { width: 64px; height: 64px; }
+.error-page h1 { font-size: clamp(3rem, 10vw, 6rem); line-height: 0.9; letter-spacing: -0.04em; }
+.error-page h1 em { font-style: italic; color: var(--gold); }
+.error-page p { max-width: 36ch; color: var(--cream-dim); }
+.error-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; margin-top: 0.5rem; }
+
+/* Footer compacto de la 404 (reutiliza .site-footer de base.css). */
+.error-footer { margin-top: 0; }
+.error-footer .footer-inner { padding-block: 1.75rem; }

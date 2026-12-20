@@ -3,35 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'; frame-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com">
   <title>Page not found — Rockyet Games</title>
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#07060a">
-  <link rel="icon" href="assets/brand/studio-favicon.svg" type="image/svg+xml">
+  <meta name="color-scheme" content="dark">
+  <!-- GitHub Pages sirve 404.html para cualquier ruta inexistente (incluidas
+       rutas profundas), por eso los assets y links internos usan el base path
+       absoluto del sitio: /rockyet-games/. -->
+  <link rel="icon" href="/rockyet-games/assets/brand/studio-favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/base.css">
-  <style>
-    .error-page {
-      min-height: 100svh;
-      display: grid;
-      place-items: center;
-      padding: clamp(2rem, 6vw, 4rem) var(--gutter);
-      text-align: center;
-    }
-    .error-page .wrap { display: grid; justify-items: center; gap: 1.25rem; }
-    .error-page img { width: 64px; height: 64px; }
-    .error-page h1 { font-size: clamp(3rem, 10vw, 6rem); line-height: 0.9; letter-spacing: -0.04em; }
-    .error-page h1 em { font-style: italic; color: var(--gold); }
-    .error-page p { max-width: 36ch; color: var(--cream-dim); }
-    .error-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; margin-top: 0.5rem; }
-  </style>
+  <link rel="stylesheet" href="/rockyet-games/assets/css/base.css">
+  <link rel="stylesheet" href="/rockyet-games/assets/css/error.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <div class="grain" aria-hidden="true"></div>
-  <main class="error-page">
+  <main class="error-page" id="main">
     <div class="wrap">
-      <img src="assets/brand/studio-logo.svg" alt="" width="64" height="64">
+      <img src="/rockyet-games/assets/brand/studio-logo.svg" alt="" width="64" height="64">
       <span class="kicker">404</span>
       <h1>Off the <em>field.</em></h1>
       <p>This page landed past the 650-stud mark. Follow the path back to the ranch.</p>
@@ -41,5 +34,22 @@
       </div>
     </div>
   </main>
+
+  <footer class="site-footer error-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <img src="/rockyet-games/assets/brand/studio-logo.svg" alt="" width="36" height="36" loading="lazy" decoding="async">
+        <div><strong>Rockyet Games</strong><span>Independent studio</span></div>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/rockyet-games/">Home</a>
+        <a href="/rockyet-games/games/fling-ranch/">Fling Ranch</a>
+        <a href="/rockyet-games/privacy.html">Privacy</a>
+        <a href="/rockyet-games/cookies.html">Cookies</a>
+        <a href="/rockyet-games/terms.html">Terms</a>
+      </nav>
+      <small class="footer-legal">© 2026 Rockyet Games. Not affiliated with Roblox Corporation.</small>
+    </div>
+  </footer>
 </body>
 </html>
