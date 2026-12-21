@@ -103,9 +103,9 @@
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   color: var(--cream);
-  font-size: 0.64rem;
+  font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   line-height: 1.2;
 }
@@ -181,9 +181,9 @@
 .step-body h3 { font-size: 1.7rem; line-height: 1.05; letter-spacing: -0.02em; }
 .step-tag {
   color: var(--gold);
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 .step-body p {
@@ -274,9 +274,9 @@
 .captures-hint {
   margin: 0.85rem var(--gutter) 0;
   color: var(--cream-dim);
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
@@ -360,9 +360,9 @@
 .zone-card h3 { font-size: 1.5rem; line-height: 1.08; letter-spacing: -0.015em; }
 .zone-tag {
   color: var(--gold);
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -381,9 +381,9 @@
   border: 1px solid var(--line-soft);
   background: rgba(246, 241, 255, 0.03);
   color: var(--cream);
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   line-height: 1.2;
 }
@@ -418,9 +418,9 @@
   border: 1px solid var(--line-gold);
   background: rgba(140, 255, 63, 0.06);
   color: var(--gold-soft);
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   line-height: 1.2;
 }
@@ -514,9 +514,9 @@
 .split-media figcaption {
   padding: 0.75rem 0.4rem 0.25rem;
   color: var(--cream-dim);
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 .split-copy .kicker { margin-bottom: 0.9rem; }
@@ -571,13 +571,13 @@
 }
 .mode-facts li {
   color: var(--cream);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   line-height: 1.35;
 }
-.mode-facts li::before { content: "✦"; margin-right: 0.5rem; color: var(--gold); font-size: 0.55rem; }
+.mode-facts li::before { content: "✦"; margin-right: 0.5rem; color: var(--gold); font-size: 0.75rem; }
 
 @media (min-width: 640px) {
   .modes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.5rem); }
@@ -634,9 +634,9 @@
   border-radius: 999px;
   background: var(--gold);
   color: var(--ink);
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   line-height: 1.2;
 }
@@ -660,7 +660,7 @@
   gap: 1rem 1.35rem;
   margin-top: 2rem;
 }
-.founder-fine { font-size: 0.8rem; color: rgba(246, 241, 255, 0.66); }
+.founder-fine { font-size: 0.8rem; color: rgba(246, 241, 255, 0.82); }
 .founder .btn:focus-visible { outline-color: var(--cream); }
 
 .founder-pass {
@@ -689,9 +689,9 @@
 }
 .pass-title { display: flex; flex-direction: column; flex: 1; min-width: 0; line-height: 1.05; }
 .pass-title span {
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--gold);
 }
@@ -703,10 +703,10 @@
 }
 .pass-stamp {
   font-family: var(--font-display);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  color: rgba(246, 241, 255, 0.58);
+  letter-spacing: 0.06em;
+  color: rgba(246, 241, 255, 0.78);
   white-space: nowrap;
 }
 .pass-rows {
@@ -718,11 +718,11 @@
 }
 .pass-rows div { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
 .pass-rows span {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: rgba(194, 183, 215, 0.82);
+  color: rgba(194, 183, 215, 0.85);
 }
 .pass-rows strong {
   font-family: var(--font-display);
@@ -734,10 +734,10 @@
   margin: 1.1rem 0 0;
   padding-top: 0.85rem;
   border-top: 1px solid rgba(246, 241, 255, 0.1);
-  font-size: 0.66rem;
-  letter-spacing: 0.14em;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: rgba(194, 183, 215, 0.75);
+  color: rgba(194, 183, 215, 0.82);
 }
 
 @media (min-width: 900px) {
@@ -782,9 +782,9 @@
   box-shadow: 0 0 0 4px rgba(140, 255, 63, 0.18);
 }
 .tl-when {
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--gold);
 }
