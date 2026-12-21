@@ -65,7 +65,7 @@
       </nav>
 
       <div class="header-actions">
-        <a class="btn btn-quiet btn-sm hide-sm" data-link="discord" data-empty-href="#community" data-empty-label="Discord" href="#community">Discord</a>
+        <a class="btn btn-quiet btn-sm hide-sm is-disabled" data-link="discord" data-ready-label="Discord" data-empty-label="Discord · soon" aria-disabled="true" tabindex="-1">Discord · soon</a>
         <a class="btn btn-gold btn-sm hide-sm" data-link="game" data-empty-href="games/fling-ranch/" data-empty-label="See Fling Ranch" data-ready-label="Play on Roblox" href="games/fling-ranch/">See Fling Ranch</a>
         <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
           <span></span><span></span>
@@ -88,16 +88,16 @@
           <p class="hub-lede" data-hero-fade>Rockyet Games builds small, physics-driven multiplayer worlds. Our first game, <strong>Fling Ranch: Ragdoll Beasts</strong>, is in development for Roblox — a ranch where fling distance decides rarity.</p>
           <div class="hub-hero-cta" data-hero-fade>
             <a class="btn btn-gold btn-lg" href="games/fling-ranch/">Explore Fling Ranch</a>
-            <a class="btn btn-outline btn-lg" data-link="game" data-empty-href="games/fling-ranch/" data-empty-label="Play on Roblox — coming soon" data-ready-label="Play on Roblox" href="games/fling-ranch/">Play on Roblox — coming soon</a>
+            <a class="btn btn-outline btn-lg is-disabled" data-link="waitlist" data-empty-label="Playtest signup — coming soon" data-ready-label="Join the playtest waitlist" data-email-label="Email the studio" aria-disabled="true" tabindex="-1">Playtest signup — coming soon</a>
           </div>
           <ul class="hero-plays" data-hero-fade aria-label="The studio in three words">
-            <li>Skill over luck</li>
+            <li>Distance decides rarity</li>
             <li>Mobile-first</li>
             <li>Free to play</li>
           </ul>
         </div>
 
-        <div class="hub-hero-art" aria-label="Fling Ranch key art and in-game captures">
+        <div class="hub-hero-art" role="group" aria-label="Fling Ranch key art and in-game captures">
           <figure class="hero-card hero-card--main" data-depth="0.8">
             <img src="assets/games/fling-ranch/keyart_v2_16x9.jpg" width="1344" height="768" alt="A glowing neon-green ragdoll creature flying through a burgundy night sky above a red barn." fetchpriority="high" decoding="async">
           </figure>
@@ -124,10 +124,10 @@
     <div class="ticker" aria-hidden="true">
       <div class="ticker-track">
         <div class="ticker-set">
-          <span>Fling Ranch: Ragdoll Beasts</span><span>Coming soon on Roblox</span><span>Skill over luck</span><span>Physics-first multiplayer</span><span>Free to play</span><span>Mobile-first</span>
+          <span>Fling Ranch: Ragdoll Beasts</span><span>Coming soon on Roblox</span><span>Distance decides rarity</span><span>Physics-first multiplayer</span><span>Free to play</span><span>Mobile-first</span>
         </div>
         <div class="ticker-set">
-          <span>Fling Ranch: Ragdoll Beasts</span><span>Coming soon on Roblox</span><span>Skill over luck</span><span>Physics-first multiplayer</span><span>Free to play</span><span>Mobile-first</span>
+          <span>Fling Ranch: Ragdoll Beasts</span><span>Coming soon on Roblox</span><span>Distance decides rarity</span><span>Physics-first multiplayer</span><span>Free to play</span><span>Mobile-first</span>
         </div>
       </div>
     </div>
@@ -140,7 +140,7 @@
             <span class="kicker">Our games</span>
             <h2 id="games-title">Worlds we're building.</h2>
           </div>
-          <p>Every game starts with one verb and one feeling. Right now that is fling: load a beast, launch it, and watch physics decide your luck.</p>
+          <p>Every game starts with one verb and one feeling. Right now that is fling: load a beast, launch it, and watch physics decide where it lands.</p>
         </header>
 
         <article class="feature-game reveal" aria-labelledby="feature-title">
@@ -163,13 +163,13 @@
             </ul>
             <div class="game-actions">
               <a class="btn btn-gold btn-lg" href="games/fling-ranch/">Explore Fling Ranch</a>
-              <a class="btn btn-outline btn-lg" data-link="game" data-empty-href="games/fling-ranch/" data-empty-label="Play on Roblox — coming soon" data-ready-label="Play on Roblox" href="games/fling-ranch/">Play on Roblox — coming soon</a>
+              <a class="btn btn-outline btn-lg is-disabled" data-link="game" data-empty-label="Play on Roblox — coming soon" data-ready-label="Play on Roblox" aria-disabled="true" tabindex="-1">Play on Roblox — coming soon</a>
             </div>
-            <p class="feature-note">Free to play, no paid random rolls. The first public playtest opens soon — follow the build to get in early.</p>
+            <p class="feature-note">Free to play, in development. Nothing sold for real money changes your fling distance or guarantees a rarity band. <span data-channel-empty>There is no public signup yet — the first playtest has not opened.</span></p>
           </div>
         </article>
 
-        <div class="games-shelf" data-stagger aria-label="More from the studio">
+        <div class="games-shelf" data-stagger role="group" aria-label="More from the studio">
           <article class="game-card reveal">
             <div class="game-card-top">
               <span class="card-index">02</span>
@@ -180,7 +180,7 @@
             <p>A tiny neon arcade experiment: dodge a meteor rain, grab orbs, survive the ramp. Built in Godot as a weekend-sized idea.</p>
             <div class="game-card-foot">
               <span class="card-meta">Arcade · Prototype</span>
-              <span class="text-link" aria-disabled="true">Not public yet</span>
+              <span class="text-link">Not public yet</span>
             </div>
           </article>
 
@@ -209,14 +209,14 @@
             <span class="kicker">The studio</span>
             <h2 id="studio-title">Small studio.<br>One game at a time.</h2>
             <p>Rockyet Games is an independent studio making small multiplayer worlds for Roblox and beyond. We pick one simple verb, make the physics feel great, and keep the rules easy to understand.</p>
-            <p>No pay-to-win walls, no paid random rolls. Skill, timing and a little chaos carry the fun.</p>
+            <p>No pay-to-win walls and no real-money boosts. Skill, timing and a little chaos carry the fun.</p>
           </div>
 
           <div class="principles" data-stagger>
             <article class="principle reveal">
               <span>01</span>
-              <h3>Skill over luck</h3>
-              <p>Outcome comes from timing, angle and distance — not from opening enough paid eggs.</p>
+              <h3>Distance decides rarity</h3>
+              <p>Where the beast lands — timing, angle, charge and rig power — sets the band. Never a real-money purchase.</p>
             </article>
             <article class="principle reveal">
               <span>02</span>
@@ -236,11 +236,11 @@
           </div>
         </div>
 
-        <div class="stat-cards" data-stagger aria-label="Studio at a glance">
+        <div class="stat-cards" data-stagger role="group" aria-label="Studio at a glance">
           <div class="stat-card reveal"><strong data-count="1">1</strong><span>Game in development</span></div>
           <div class="stat-card reveal"><strong data-count="52">52</strong><span>Species in Fling Ranch</span></div>
           <div class="stat-card reveal"><strong data-count="8">8</strong><span>Players per server</span></div>
-          <div class="stat-card reveal"><strong data-count="0">0</strong><span>Paid random rolls</span></div>
+          <div class="stat-card reveal"><strong data-count="0">0</strong><span>Pay-to-win boosts</span></div>
         </div>
       </div>
     </section>
@@ -261,16 +261,16 @@
             <div class="update-meta"><span class="update-tag">Build v74</span><span class="update-kind">UI / UX</span></div>
             <h3>A sharper HUD</h3>
             <p>New profile card with the real avatar, a five-icon navigation dock and 27 custom icons — sized for small phones first.</p>
-            <a class="text-link" href="games/fling-ranch/">See it in the game <span aria-hidden="true">→</span></a>
+            <a class="text-link" href="games/fling-ranch/#captures">See the HUD captures <span aria-hidden="true">→</span></a>
           </article>
           <article class="update-card reveal">
-            <div class="update-meta"><span class="update-tag">Build v3.5</span><span class="update-kind">World</span></div>
+            <div class="update-meta"><span class="update-tag">Build v73</span><span class="update-kind">World</span></div>
             <h3>A lobby worth exploring</h3>
             <p>A 420×420 golden-hour hub with four sub-areas, a physical Hall of Fame and five portals to every mode.</p>
             <a class="text-link" href="games/fling-ranch/#world">Explore the world <span aria-hidden="true">→</span></a>
           </article>
           <article class="update-card reveal">
-            <div class="update-meta"><span class="update-tag">Build v52</span><span class="update-kind">Gameplay</span></div>
+            <div class="update-meta"><span class="update-tag">Build v72</span><span class="update-kind">Gameplay</span></div>
             <h3>Beasts that bounce</h3>
             <p>Cinematic fling camera, ragdoll landings and a bigger ranch field — plus bait, mutations and a 52-species roster.</p>
             <a class="text-link" href="games/fling-ranch/#loop">See the loop <span aria-hidden="true">→</span></a>
@@ -285,14 +285,22 @@
         <header class="section-head section-head--split reveal">
           <div>
             <span class="kicker">Community</span>
-            <h2 id="community-title">Get in before the gate opens.</h2>
+            <h2 id="community-title">The gate isn't open yet.</h2>
           </div>
-          <p>The first playtest invites, Founder Gift details and dev clips will land on these channels first. As each one goes live it will unlock here.</p>
+          <p>No channel below is live yet. Each row turns into a working link the moment that channel opens — until then it is marked as coming soon, not offered as a dead end.</p>
         </header>
+
+        <div class="channel-cta reveal">
+          <div class="channel-cta-copy">
+            <strong>Playtest signup</strong>
+            <p data-channel-empty>There is no waitlist or signup form yet. The playtest has not opened.</p>
+          </div>
+          <a class="btn btn-gold is-disabled" data-link="waitlist" data-empty-label="Playtest signup — coming soon" data-ready-label="Join the playtest waitlist" data-email-label="Email the studio" aria-disabled="true" tabindex="-1">Playtest signup — coming soon</a>
+        </div>
 
         <ul class="community-list" data-stagger>
           <li class="reveal">
-            <a class="community-row" data-link="group" href="#">
+            <a class="community-row is-disabled" data-link="group" aria-disabled="true" tabindex="-1">
               <span class="row-num" aria-hidden="true">01</span>
               <span class="row-main">
                 <span class="row-kicker">Roblox</span>
@@ -306,12 +314,12 @@
             </a>
           </li>
           <li class="reveal">
-            <a class="community-row" data-link="discord" href="#">
+            <a class="community-row is-disabled" data-link="discord" aria-disabled="true" tabindex="-1">
               <span class="row-num" aria-hidden="true">02</span>
               <span class="row-main">
                 <span class="row-kicker">Discord</span>
                 <h3 class="row-title">Playtest</h3>
-                <span class="row-desc">Invites, bug reports and weekly boss night.</span>
+                <span class="row-desc">Playtest notices, bug reports and weekly boss night.</span>
               </span>
               <span class="row-end">
                 <span class="soon">Coming soon</span>
@@ -320,7 +328,7 @@
             </a>
           </li>
           <li class="reveal">
-            <a class="community-row" data-link="tiktok" href="#">
+            <a class="community-row is-disabled" data-link="tiktok" aria-disabled="true" tabindex="-1">
               <span class="row-num" aria-hidden="true">03</span>
               <span class="row-main">
                 <span class="row-kicker">TikTok</span>
@@ -334,7 +342,7 @@
             </a>
           </li>
           <li class="reveal">
-            <a class="community-row" data-link="youtube" href="#">
+            <a class="community-row is-disabled" data-link="youtube" aria-disabled="true" tabindex="-1">
               <span class="row-num" aria-hidden="true">04</span>
               <span class="row-main">
                 <span class="row-kicker">YouTube</span>
@@ -348,7 +356,7 @@
             </a>
           </li>
           <li class="reveal">
-            <a class="community-row" data-link="instagram" href="#">
+            <a class="community-row is-disabled" data-link="instagram" aria-disabled="true" tabindex="-1">
               <span class="row-num" aria-hidden="true">05</span>
               <span class="row-main">
                 <span class="row-kicker">Instagram</span>
@@ -395,6 +403,7 @@
         <a href="privacy.html">Privacy</a>
         <a href="cookies.html">Cookies</a>
         <a href="terms.html">Terms</a>
+        <span data-contact data-contact-label="Email the studio" hidden></span>
       </nav>
       <p class="footer-copy">Small games with real physics. Fling Ranch: Ragdoll Beasts is coming soon to Roblox.</p>
       <small class="footer-legal">© <span id="year">2026</span> Rockyet Games. Not affiliated with Roblox Corporation.</small>

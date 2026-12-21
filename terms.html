@@ -59,7 +59,7 @@
         <span class="kicker">Legal</span>
         <h1 id="legal-title">Terms of <em>use</em></h1>
         <p class="lede">Plain-language rules for this promotional site while Fling Ranch is in development. Nothing here replaces the terms of Roblox or any other platform you visit from a link.</p>
-        <p class="legal-updated">Last updated · December 20, 2026</p>
+        <p class="legal-updated">Last updated · December 21, 2026</p>
       </div>
     </section>
 
@@ -97,7 +97,7 @@
 
         <section id="links">
           <h2>4. Third-party links</h2>
-          <p>Community buttons may link to Roblox, Discord, TikTok, Instagram, YouTube or an optional playtest form. Those destinations are operated by third parties and have their own terms, community rules and privacy policies. We are not responsible for third-party content or moderation, and a link does not mean endorsement. External links open in a new tab with <code>rel="noopener noreferrer"</code>.</p>
+          <p>Community buttons, waitlist CTAs and contact links may point to Roblox, Discord, TikTok, Instagram, YouTube, an optional playtest form or a contact email. Destinations that are not configured yet are shown as a non-interactive “Coming soon” state and are not clickable. Configured destinations are operated by third parties and have their own terms, community rules and privacy policies. We are not responsible for third-party content or moderation, and a link does not mean endorsement. External links open in a new tab with <code>rel="noopener noreferrer"</code>.</p>
         </section>
 
         <section id="content">
@@ -114,7 +114,8 @@
 
         <section id="contact">
           <h2>7. Contact</h2>
-          <p>No contact email is published yet. Once the studio configures one (in <code>assets/js/config.js</code>), it will be listed here and on the hub for questions about these terms or the site.</p>
+          <p data-contact-empty>No contact email is published yet, so this page does not list one. If the studio publishes an inbox, it will be shown here, in the footer and on the hub for questions about these terms or the site.</p>
+          <p data-contact-line hidden>Questions about these terms or the site: <span data-contact></span>.</p>
           <p class="legal-footer-links">
             <a href="privacy.html">Privacy policy</a>
             <a href="cookies.html">Cookies policy</a>
@@ -145,6 +146,7 @@
         <a href="privacy.html">Privacy</a>
         <a href="cookies.html">Cookies</a>
         <a href="terms.html">Terms</a>
+        <span data-contact data-contact-label="Email the studio" hidden></span>
       </nav>
       <p class="footer-copy">Small games with real physics. Fling Ranch: Ragdoll Beasts is coming soon to Roblox.</p>
       <small class="footer-legal">© <span id="year">2026</span> Rockyet Games. Not affiliated with Roblox Corporation.</small>

@@ -16,7 +16,7 @@ Sitio estático de promoción para el estudio **Rockyet Games** y su primer jueg
 | `/terms.html` | Términos de uso del sitio promocional. | Cubrir contenido "coming soon", links de terceros, propiedad intelectual y no afiliación con Roblox. |
 | `sitemap.xml` / `robots.txt` | SEO técnico para indexación. | Aparecer en búsquedas y previews. |
 
-Todo apunta a un estado **Coming soon** real: los links que todavía no existen quedan vacíos en `assets/js/config.js` y la interfaz muestra el badge “Coming soon” sin romper la navegación.
+Todo apunta a un estado **Coming soon** real: los links que todavía no existen quedan vacíos en `assets/js/config.js`. Los CTA sin canal quedan **deshabilitados y sin `href`** (no son links falsos ni tabulables), las filas sociales muestran el chip “Coming soon” sin flecha, y la copy no promete invites ni canales inexistentes.
 
 ## Cómo activar los links de promoción (sin tocar HTML)
 
@@ -38,10 +38,12 @@ window.ROCKYET = {
 };
 ```
 
-- Los botones y filas usan `data-link="game"`, `data-link="discord"`, etc.
-- Si el link tiene URL: se activa, abre en pestaña nueva (para `http(s)`) y cambia al texto de `data-ready-label` (por ejemplo “Play on Roblox”).
+- Los botones y filas usan `data-link="game"`, `data-link="discord"`, `data-link="waitlist"`, etc.
+- Si el link tiene URL: se activa (href real), abre en pestaña nueva (para `http(s)`) con `rel="noopener noreferrer"` y cambia al texto de `data-ready-label` (por ejemplo “Play on Roblox”).
+- `data-link="waitlist"` usa `links.waitlist`; si está vacío cae a `links.email` (mailto) con el texto de `data-email-label`. Si ninguno existe, el CTA queda “Coming soon” deshabilitado.
 - Seguridad: `core.js` valida cada URL antes de usarla — solo acepta `https://` para links externos y un email básico para `email` (se prefija `mailto:`). Cualquier otro valor (`javascript:`, `data:`, `http://`, comillas, etc.) se descarta y el elemento queda en “Coming soon”.
-- Si está vacío: usa `data-empty-href` + `data-empty-label` para seguir funcionando como ancla o ir a Community; las filas sociales quedan deshabilitadas con el chip **Coming soon**.
+- Si está vacío: los CTA de juego/Discord/waitlist quedan deshabilitados (`is-disabled`, `aria-disabled="true"`, `tabindex="-1"`, sin `href`) y las filas sociales muestran el chip **Coming soon** sin flecha. `data-empty-href` + `data-empty-label` se reservan para CTA que sí tienen una página interna real (por ejemplo “See Fling Ranch”).
+- Waitlist y contacto sólo se muestran si hay canal: `[data-channel-empty]` oculta el aviso “no hay waitlist” cuando `waitlist` o `email` está configurado; `[data-contact]` crea el `mailto:` en el footer y en las páginas legales (y `[data-contact-empty]` / `[data-contact-line]` alternan el texto honesto).
 - No hace falta build ni deploy manual: con hacer push a `main`, GitHub Actions corre los tests y publica.
 
 ## Estructura
@@ -137,7 +139,7 @@ Para activar Pages en un repo nuevo: Settings → Pages → Source: **GitHub Act
 - **Publicar en Roblox** → llenar `links.game` en `config.js`; los CTA cambian solos a “Play on Roblox”.
 - **Abrir redes/community** → llenar los links en `config.js`; las filas dejan de mostrar “Coming soon”.
 - **Agregar un juego nuevo** → sumar una card en la estantería de `index.html` (`.game-card`), su carpeta en `games/<slug>/index.html`, el link en `sitemap.xml` y una entrada en `tests/site.test.mjs` si querés validarlo.
-- **Activar el email de contacto o una waitlist** → llenar `links.email` / `links.waitlist` en `config.js` (https o email válido), agregar el link/CTA en la página que corresponda y actualizar el texto de contacto en `privacy.html`/`terms.html` (hoy dicen honestamente que todavía no hay email publicado). Si la waitlist es un formulario embebido, actualizar la CSP (`form-action`/`frame-src`) y la política de privacidad.
+- **Activar el email de contacto o una waitlist** → llenar `links.email` / `links.waitlist` en `config.js` (https o email válido). Los CTA de waitlist, el footer y las páginas legales se actualizan solos (mailto dinámico, textos honestos que se ocultan). Si la waitlist es un formulario embebido (no solo link), actualizar la CSP (`form-action`/`frame-src`) y la política de privacidad.
 - **Agregar analítica o cookies** → primero consentimiento condicionado (banner), actualizar `privacy.html` + `cookies.html` y los tests de `site.test.mjs` que hoy detectan cualquier tag de tracking no declarado.
 - **Cambiar de hosting** → si el nuevo hosting permite headers HTTP, mover la CSP a headers reales (agregando `frame-ancestors`/`X-Frame-Options`) y revisar el base path de la 404.
 - **Cambiar el dominio** → actualizar `canonical`, `og:url`, `og:image`, `twitter:image`, `siteUrl`, `robots.txt` y `sitemap.xml`.

@@ -1,6 +1,7 @@
 // Lógica compartida del sitio (sin dependencias externas).
 // - Aplica los links de window.ROCKYET.links a [data-link]; si están vacíos,
-//   muestra "Coming soon" y mantiene la navegación sin romperse.
+//   el CTA queda "Coming soon" sin href (no clickeable, fuera del tab order).
+// - Muestra waitlist / contacto sólo si hay un canal configurado.
 // - Menú mobile, stagger de reveals, contadores, FAQ, compartir y header.
 (() => {
   const root = document.documentElement;
@@ -55,20 +56,58 @@
     }
   };
 
+  // Resuelve una clave de data-link a una URL segura. `waitlist` cae a `email`
+  // cuando no hay formulario: así un contacto real sigue siendo un canal real.
+  const resolveTarget = (key) => {
+    const direct = normalizeLink(key, config[key]);
+    if (direct) return { url: direct, viaEmail: false };
+    if (key === "waitlist") {
+      const email = normalizeLink("email", config.email);
+      if (email) return { url: email, viaEmail: true };
+    }
+    return { url: "", viaEmail: false };
+  };
+
+  // Con URL: link real y accesible (externo -> pestaña nueva + rel seguro).
+  const enableLink = (el, url, label) => {
+    if (el.tagName === "A") {
+      el.setAttribute("href", url);
+      if (/^https?:\/\//i.test(url)) {
+        el.setAttribute("target", "_blank");
+        el.setAttribute("rel", "noopener noreferrer");
+      } else {
+        el.removeAttribute("target");
+        el.removeAttribute("rel");
+      }
+    }
+    el.classList.remove("is-disabled");
+    el.removeAttribute("aria-disabled");
+    el.removeAttribute("tabindex");
+    if (label) el.textContent = label;
+  };
+
+  // Sin URL: NO es un link falso. Se quita el href (no tabulable, no anunciado
+  // como enlace), se marca aria-disabled y se muestra el label honesto.
+  const disableLink = (el, label) => {
+    el.classList.add("is-disabled");
+    el.setAttribute("aria-disabled", "true");
+    el.setAttribute("tabindex", "-1");
+    if (el.tagName === "A") {
+      el.removeAttribute("href");
+      el.removeAttribute("target");
+      el.removeAttribute("rel");
+    }
+    if (label) el.textContent = label;
+  };
+
   document.querySelectorAll("[data-link]").forEach((el) => {
     const key = el.dataset.link;
-    const url = normalizeLink(key, config[key]);
+    const { url, viaEmail } = resolveTarget(key);
     const isAnchor = el.tagName === "A";
 
     if (url) {
-      if (isAnchor) el.setAttribute("href", url);
-      if (isAnchor && /^https?:/i.test(url)) {
-        el.setAttribute("target", "_blank");
-        el.setAttribute("rel", "noopener noreferrer");
-      }
-      el.classList.remove("is-disabled");
-      el.removeAttribute("aria-disabled");
-      if (el.dataset.readyLabel) el.textContent = el.dataset.readyLabel;
+      const readyLabel = viaEmail && el.dataset.emailLabel ? el.dataset.emailLabel : el.dataset.readyLabel;
+      enableLink(el, url, readyLabel);
       return;
     }
 
@@ -79,16 +118,41 @@
       return;
     }
 
-    // Sin URL ni destino: se deshabilita sin romper la navegación.
-    if (isAnchor) {
-      el.setAttribute("href", "#");
-      el.setAttribute("aria-disabled", "true");
-      el.classList.add("is-disabled");
-      el.addEventListener("click", (event) => event.preventDefault());
-    } else {
-      el.setAttribute("aria-disabled", "true");
-      el.classList.add("is-disabled");
+    // Sin URL ni destino: estado "Coming soon" honesto y no clickeable.
+    disableLink(el, el.dataset.emptyLabel);
+  });
+
+  // ---------------------------------------------------------------------------
+  // Canales opcionales (waitlist / email): sólo se muestran si hay algo real
+  // configurado. Si no, la UI dice "Coming soon" y no promete suscribirse.
+  // ---------------------------------------------------------------------------
+  const emailUrl = normalizeLink("email", config.email);
+  const hasChannel = Boolean(normalizeLink("waitlist", config.waitlist) || emailUrl);
+
+  document.querySelectorAll("[data-channel-empty]").forEach((el) => {
+    el.hidden = hasChannel;
+  });
+
+  document.querySelectorAll("[data-contact-empty]").forEach((el) => {
+    el.hidden = Boolean(emailUrl);
+  });
+
+  document.querySelectorAll("[data-contact-line]").forEach((el) => {
+    el.hidden = !emailUrl;
+  });
+
+  document.querySelectorAll("[data-contact]").forEach((slot) => {
+    slot.textContent = "";
+    if (!emailUrl) {
+      slot.hidden = true;
+      return;
     }
+    slot.hidden = false;
+    const link = document.createElement("a");
+    link.setAttribute("href", emailUrl);
+    link.className = "contact-link";
+    link.textContent = slot.dataset.contactLabel || emailUrl.replace(/^mailto:/i, "");
+    slot.appendChild(link);
   });
 
   // Defensa extra: cualquier enlace externo que abra en pestaña nueva (hoy o

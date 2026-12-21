@@ -59,7 +59,7 @@
         <span class="kicker">Legal</span>
         <h1 id="legal-title">Privacy <em>policy</em></h1>
         <p class="lede">This is a static promotional site for Rockyet Games and Fling Ranch: Ragdoll Beasts. It has no accounts, no forms and no analytics — and this page explains exactly what that means.</p>
-        <p class="legal-updated">Last updated · December 20, 2026</p>
+        <p class="legal-updated">Last updated · December 21, 2026</p>
       </div>
     </section>
 
@@ -92,8 +92,8 @@
           <h2>What this site does not collect</h2>
           <p>As currently built, this site:</p>
           <ul>
-            <li>has no sign-up, login, account, checkout or comment features;</li>
-            <li>has no contact form and no live waitlist form; nothing you type on the site is sent to a server;</li>
+            <li>has no sign-up, login, account, checkout or comment features on this site;</li>
+            <li>has no form fields at all; nothing you type on the site is sent to a server. An optional playtest waitlist link can point to an external form provider and opens in a new tab;</li>
             <li>does not use cookies, local storage, session storage, IndexedDB or fingerprinting;</li>
             <li>does not load analytics, advertising, heatmap or A/B testing scripts;</li>
             <li>does not embed external videos, iframes, maps or social widgets, and does not load tracking pixels.</li>
@@ -118,8 +118,8 @@
 
         <section id="external-links">
           <h2>Links to other platforms</h2>
-          <p>Promotional buttons and community rows are configured in <code>assets/js/config.js</code>. They cover the Fling Ranch experience and its Roblox community, Discord, TikTok, Instagram and YouTube, plus an optional playtest waitlist link. Right now those destinations are intentionally empty, so the interface shows a <strong>Coming soon</strong> state instead of a broken link.</p>
-          <p>When a destination is configured, clicking it opens the third-party site in a new tab (with <code>rel="noopener noreferrer"</code>). Those platforms — Roblox, Discord, TikTok, Instagram, YouTube, or a form provider such as Formspree or Google Forms if a waitlist is opened — have their own privacy policies and terms, which apply once you leave this site. We do not receive data from them and we do not embed them here.</p>
+          <p>Promotional buttons, waitlist CTAs and community rows are configured in <code>assets/js/config.js</code>. They cover the Fling Ranch experience and its Roblox community, Discord, TikTok, Instagram and YouTube, plus an optional playtest waitlist link and an optional contact email. Any destination that is not configured yet is shown as a non-interactive <strong>Coming soon</strong> state instead of a broken link, and the waitlist button only becomes a clickable link when a channel is configured.</p>
+          <p>When a destination is configured, clicking it opens the third-party site in a new tab (with <code>rel="noopener noreferrer"</code>). A configured contact email opens a <code>mailto:</code> link, which hands the address to your own email client — the site itself sends nothing. Those platforms — Roblox, Discord, TikTok, Instagram, YouTube, or a form provider such as Formspree or Google Forms if a waitlist is opened — have their own privacy policies and terms, which apply once you leave this site. We do not receive data from them and we do not embed them here.</p>
         </section>
 
         <section id="sharing">
@@ -129,8 +129,9 @@
 
         <section id="contact">
           <h2>Contact</h2>
-          <p>No contact email address is published yet. When one is configured (in <code>assets/js/config.js</code> and listed on the hub), it will be used for press or general questions, and it will also appear on this page.</p>
-          <p>Email sent to that address is handled by the studio's email provider solely to answer your message. Until then, the only official channels will be the community links on the hub once they go live.</p>
+          <p data-contact-empty>No contact email address is published yet, so this page does not list one. If the studio publishes an inbox, it will be shown here and in the footer of every page.</p>
+          <p data-contact-line hidden>Press and general questions: <span data-contact></span>.</p>
+          <p>Email sent to that address is handled by the studio's email provider solely to answer your message. Until an inbox exists, the only official channels are the community links on the hub once they go live.</p>
         </section>
 
         <section id="children">
@@ -183,6 +184,7 @@
         <a href="privacy.html">Privacy</a>
         <a href="cookies.html">Cookies</a>
         <a href="terms.html">Terms</a>
+        <span data-contact data-contact-label="Email the studio" hidden></span>
       </nav>
       <p class="footer-copy">Small games with real physics. Fling Ranch: Ragdoll Beasts is coming soon to Roblox.</p>
       <small class="footer-legal">© <span id="year">2026</span> Rockyet Games. Not affiliated with Roblox Corporation.</small>

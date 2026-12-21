@@ -436,3 +436,388 @@ test("el workflow de deploy publica las páginas legales", () => {
     assert.ok(workflow.includes(file), `deploy.yml no copia ${file}`);
   }
 });
+
+// ---------------------------------------------------------------------------
+// Conversión honesta: CTA condicionales, Coming soon no clickeable, copy
+// ---------------------------------------------------------------------------
+
+// DOM mínimo para ejecutar core.js en Node sin dependencias: sólo lo que el
+// script toca para resolver [data-link] y los canales opcionales.
+const makeEl = (tag, { dataset = {}, attrs = {}, classes = [] } = {}) => {
+  const attrMap = new Map(Object.entries(attrs));
+  const classSet = new Set(classes);
+  const el = {
+    tagName: tag.toUpperCase(),
+    dataset: { ...dataset },
+    children: [],
+    hidden: false,
+    textContent: "",
+    className: "",
+    style: { setProperty() {} },
+    classList: {
+      add: (c) => classSet.add(c),
+      remove: (c) => classSet.delete(c),
+      contains: (c) => classSet.has(c),
+      toggle: (c, force) => {
+        const next = force === undefined ? !classSet.has(c) : force;
+        if (next) classSet.add(c);
+        else classSet.delete(c);
+        return next;
+      },
+    },
+    setAttribute: (name, value) => attrMap.set(name, String(value)),
+    getAttribute: (name) => (attrMap.has(name) ? attrMap.get(name) : null),
+    removeAttribute: (name) => attrMap.delete(name),
+    addEventListener: () => {},
+    querySelectorAll: () => [],
+    appendChild: (child) => el.children.push(child),
+  };
+  return el;
+};
+
+const runCore = (elements, config = {}) => {
+  const document = {
+    documentElement: { classList: new Set(), style: { setProperty() {} } },
+    body: { appendChild() {} },
+    getElementById: () => null,
+    querySelector: () => null,
+    querySelectorAll: (selector) => elements[selector] || [],
+    createElement: (tag) => makeEl(tag),
+  };
+  document.documentElement.classList = {
+    add: () => {},
+    remove: () => {},
+    toggle: () => false,
+    contains: () => false,
+  };
+  const window = {
+    ROCKYET: { studio: { name: "Rockyet Games" }, links: config },
+    matchMedia: () => ({ matches: false }),
+    addEventListener: () => {},
+    setTimeout: () => 0,
+    clearTimeout: () => {},
+    innerWidth: 1200,
+    innerHeight: 800,
+    scrollY: 0,
+    location: { href: "https://example.test/" },
+  };
+  const sandbox = {
+    window,
+    document,
+    navigator: {},
+    URL,
+    IntersectionObserver: class {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    },
+    requestAnimationFrame: () => 0,
+    performance: { now: () => 0 },
+    setTimeout: () => 0,
+    clearTimeout: () => {},
+    console,
+  };
+  vm.runInNewContext(read("assets/js/core.js"), sandbox);
+  return { elements };
+};
+
+test("sin config, los CTA quedan Coming soon sin href ni tab order", () => {
+  const cta = makeEl("a", {
+    classes: ["btn", "btn-gold", "is-disabled"],
+    attrs: { "aria-disabled": "true", tabindex: "-1" },
+    dataset: { link: "game", emptyLabel: "Play on Roblox — coming soon", readyLabel: "Play on Roblox" },
+  });
+  const row = makeEl("a", {
+    classes: ["community-row", "is-disabled"],
+    attrs: { "aria-disabled": "true", tabindex: "-1" },
+    dataset: { link: "discord" },
+  });
+  const waitlist = makeEl("a", {
+    classes: ["btn", "is-disabled"],
+    attrs: { "aria-disabled": "true", tabindex: "-1" },
+    dataset: {
+      link: "waitlist",
+      emptyLabel: "Playtest signup — coming soon",
+      readyLabel: "Join the playtest waitlist",
+      emailLabel: "Email the studio",
+    },
+  });
+  runCore({ "[data-link]": [cta, row, waitlist] });
+
+  for (const el of [cta, row, waitlist]) {
+    assert.equal(el.getAttribute("href"), null, "sin URL no debe haber href");
+    assert.equal(el.getAttribute("aria-disabled"), "true");
+    assert.equal(el.getAttribute("tabindex"), "-1");
+    assert.ok(el.classList.contains("is-disabled"));
+  }
+  assert.equal(cta.textContent, "Play on Roblox — coming soon");
+  assert.equal(waitlist.textContent, "Playtest signup — coming soon");
+  assert.equal(row.textContent, "", "las filas no pisan su copy");
+});
+
+test("con config válida, los CTA y filas se vuelven links reales accesibles", () => {
+  const config = {
+    game: "https://www.roblox.com/games/123",
+    discord: "https://discord.gg/example",
+    waitlist: "https://forms.example.com/waitlist",
+    email: "studio@example.com",
+  };
+  const cta = makeEl("a", {
+    classes: ["btn", "is-disabled"],
+    attrs: { "aria-disabled": "true", tabindex: "-1" },
+    dataset: { link: "game", readyLabel: "Play on Roblox" },
+  });
+  const row = makeEl("a", {
+    classes: ["community-row", "is-disabled"],
+    attrs: { "aria-disabled": "true", tabindex: "-1" },
+    dataset: { link: "discord" },
+  });
+  const waitlist = makeEl("a", {
+    classes: ["btn", "is-disabled"],
+    attrs: { "aria-disabled": "true", tabindex: "-1" },
+    dataset: { link: "waitlist", readyLabel: "Join the playtest waitlist", emailLabel: "Email the studio" },
+  });
+  runCore({ "[data-link]": [cta, row, waitlist] }, config);
+
+  assert.equal(cta.getAttribute("href"), config.game);
+  assert.equal(cta.getAttribute("target"), "_blank");
+  assert.equal(cta.getAttribute("rel"), "noopener noreferrer");
+  assert.equal(cta.getAttribute("aria-disabled"), null);
+  assert.equal(cta.getAttribute("tabindex"), null);
+  assert.ok(!cta.classList.contains("is-disabled"));
+  assert.equal(cta.textContent, "Play on Roblox");
+
+  assert.equal(row.getAttribute("href"), config.discord);
+  assert.equal(row.getAttribute("rel"), "noopener noreferrer");
+  assert.ok(!row.classList.contains("is-disabled"));
+
+  assert.equal(waitlist.getAttribute("href"), config.waitlist);
+  assert.equal(waitlist.textContent, "Join the playtest waitlist");
+});
+
+test("el CTA de waitlist cae al email cuando no hay formulario", () => {
+  const waitlist = makeEl("a", {
+    classes: ["btn", "is-disabled"],
+    attrs: { "aria-disabled": "true", tabindex: "-1" },
+    dataset: { link: "waitlist", readyLabel: "Join the playtest waitlist", emailLabel: "Email the studio" },
+  });
+  runCore({ "[data-link]": [waitlist] }, { email: "studio@example.com" });
+
+  assert.equal(waitlist.getAttribute("href"), "mailto:studio@example.com");
+  assert.equal(waitlist.getAttribute("target"), null, "mailto no abre pestaña nueva");
+  assert.equal(waitlist.textContent, "Email the studio");
+  assert.ok(!waitlist.classList.contains("is-disabled"));
+});
+
+test("una URL peligrosa en config se descarta y el CTA sigue Coming soon", () => {
+  const cta = makeEl("a", {
+    classes: ["btn"],
+    dataset: { link: "game", emptyLabel: "Play on Roblox — coming soon" },
+  });
+  runCore({ "[data-link]": [cta] }, { game: "javascript:alert(1)" });
+  assert.equal(cta.getAttribute("href"), null);
+  assert.equal(cta.getAttribute("aria-disabled"), "true");
+  assert.ok(cta.classList.contains("is-disabled"));
+  assert.equal(cta.textContent, "Play on Roblox — coming soon");
+});
+
+test("waitlist/contacto sólo se muestran si hay canal configurado", () => {
+  const slot = makeEl("span", { attrs: { hidden: "" }, dataset: { contactLabel: "Email the studio" } });
+  const channelNote = makeEl("p", { dataset: {} });
+  const contactEmpty = makeEl("p", { dataset: {} });
+  const contactLine = makeEl("p", { attrs: { hidden: "" }, dataset: {} });
+
+  // Sin canal: nota honesta visible, slots de contacto ocultos.
+  runCore({
+    "[data-contact]": [slot],
+    "[data-channel-empty]": [channelNote],
+    "[data-contact-empty]": [contactEmpty],
+    "[data-contact-line]": [contactLine],
+  });
+  assert.equal(channelNote.hidden, false);
+  assert.equal(contactEmpty.hidden, false);
+  assert.equal(contactLine.hidden, true);
+  assert.equal(slot.hidden, true);
+  assert.equal(slot.children.length, 0);
+
+  // Con email: mailto real en el footer y en las legales; se oculta el texto "sin email".
+  const slot2 = makeEl("span", { attrs: { hidden: "" }, dataset: { contactLabel: "Email the studio" } });
+  const channelNote2 = makeEl("p", { dataset: {} });
+  const contactEmpty2 = makeEl("p", { dataset: {} });
+  const contactLine2 = makeEl("p", { attrs: { hidden: "" }, dataset: {} });
+  runCore(
+    {
+      "[data-contact]": [slot2],
+      "[data-channel-empty]": [channelNote2],
+      "[data-contact-empty]": [contactEmpty2],
+      "[data-contact-line]": [contactLine2],
+    },
+    { email: "studio@example.com" }
+  );
+  assert.equal(channelNote2.hidden, true, "con canal no se muestra el aviso de que no hay canal");
+  assert.equal(contactEmpty2.hidden, true);
+  assert.equal(contactLine2.hidden, false);
+  assert.equal(slot2.hidden, false);
+  assert.equal(slot2.children.length, 1);
+  assert.equal(slot2.children[0].getAttribute("href"), "mailto:studio@example.com");
+  assert.equal(slot2.children[0].textContent, "Email the studio");
+});
+
+test("los CTA de waitlist, contacto y Discord son condicionales en el HTML", () => {
+  const hub = read("index.html");
+  const game = read("games/fling-ranch/index.html");
+
+  for (const [name, html] of [["index.html", hub], ["games/fling-ranch/index.html", game]]) {
+    const waitlistCtas = html.match(/<a\b[^>]*data-link="waitlist"[^>]*>/gi) || [];
+    assert.ok(waitlistCtas.length >= 1, `${name}: falta CTA de waitlist`);
+    for (const cta of waitlistCtas) {
+      assert.match(cta, /data-empty-label="[^"]*coming soon[^"]*"/i, `${name}: CTA de waitlist sin estado honesto`);
+      assert.match(cta, /data-ready-label="[^"]+"/, `${name}: CTA de waitlist sin label activo`);
+      assert.match(cta, /data-email-label="[^"]+"/, `${name}: CTA de waitlist sin fallback de email`);
+      assert.match(cta, /aria-disabled="true"/, `${name}: CTA de waitlist debe arrancar deshabilitado`);
+      assert.ok(!/\bhref\s*=/.test(cta), `${name}: CTA de waitlist no debe ser link sin canal`);
+    }
+    assert.match(html, /data-channel-empty/, `${name}: falta el aviso honesto de canal vacío`);
+    assert.match(html, /data-contact data-contact-label="Email the studio" hidden/, `${name}: footer sin slot de contacto`);
+    assert.match(html, /data-empty-label="Discord · soon"/, `${name}: el botón Discord debe decir "soon"`);
+    assert.ok(
+      !/data-empty-label="Discord"/.test(html),
+      `${name}: el botón Discord no puede prometer un canal inexistente`
+    );
+  }
+
+  // Copy sin promesas de invites/canales que no existen.
+  const promised = /join before launch|follow the build to get in early|get in before the gate opens|follow the community channels for the invite|cannot wait to see you/i;
+  for (const [name, html] of [["index.html", hub], ["games/fling-ranch/index.html", game]]) {
+    assert.ok(!promised.test(html), `${name}: copy que promete invites/canales inexistentes`);
+  }
+
+  // El mecanismo está en core.js: fallback waitlist -> email y contacto dinámico.
+  const core = read("assets/js/core.js");
+  assert.match(core, /resolveTarget/);
+  assert.match(core, /key === "waitlist"/);
+  assert.match(core, /data-contact/);
+  assert.match(core, /data-channel-empty/);
+  assert.match(core, /removeAttribute\("href"\)/, "sin URL se debe quitar el href");
+  assert.match(core, /setAttribute\("tabindex", "-1"\)/);
+  assert.match(core, /noopener noreferrer/);
+});
+
+test("las filas Coming soon no son links falsos ni muestran flecha", () => {
+  for (const page of ["index.html", "games/fling-ranch/index.html"]) {
+    const html = read(page);
+    const rows = html.match(/<a\b[^>]*class="community-row[^"]*"[^>]*>/gi) || [];
+    assert.ok(rows.length >= 3, `${page}: no se encontraron filas de comunidad`);
+    for (const row of rows) {
+      assert.match(row, /class="community-row is-disabled"/, `${page}: fila sin estado deshabilitado en markup`);
+      assert.match(row, /aria-disabled="true"/, `${page}: fila sin aria-disabled`);
+      assert.match(row, /tabindex="-1"/, `${page}: fila todavía tabulable`);
+      assert.ok(!/\bhref\s*=/.test(row), `${page}: fila Coming soon con href: ${row.slice(0, 90)}`);
+      assert.ok(!/\bhref="#"/.test(html), `${page}: quedó algún href="#"`);
+    }
+  }
+  const base = read("assets/css/base.css");
+  assert.match(base, /\.community-row\.is-disabled\s+\.row-arrow\s*\{\s*display:\s*none;\s*\}/, "la flecha debe ocultarse sin link");
+  assert.match(base, /\.community-row\.is-disabled\s+\.soon\s*\{\s*display:\s*inline-flex;\s*\}/, "el chip Coming soon debe verse");
+});
+
+test("tipografía funcional mínima de 0.75rem (12px)", () => {
+  for (const file of ["assets/css/base.css", "assets/css/hub.css", "assets/css/game.css", "assets/css/legal.css"]) {
+    const css = read(file);
+    const matches = css.match(/font-size:\s*0\.\d+rem/gi) || [];
+    for (const decl of matches) {
+      const value = Number(decl.match(/0\.\d+/)[0]);
+      assert.ok(value >= 0.75, `${file}: ${decl} queda por debajo de 0.75rem`);
+    }
+  }
+  const hub = read("assets/css/hub.css");
+  const game = read("assets/css/game.css");
+  const legal = read("assets/css/legal.css");
+  assert.match(hub, /\.hub-hero-foot\s*\{[^}]*font-size:\s*0\.75rem/, "hub-hero-foot sin subir a 0.75rem");
+  assert.match(hub, /\.hero-note span\s*\{[^}]*font-size:\s*0\.75rem/, "hero-note span sin subir a 0.75rem");
+  assert.match(game, /\.zone-tag\s*\{[^}]*font-size:\s*0\.75rem/, "zone-tag sin subir a 0.75rem");
+  assert.match(game, /\.mode-facts li\s*\{[^}]*font-size:\s*0\.75rem/, "mode-facts sin subir a 0.75rem");
+  assert.match(legal, /\.legal-updated\s*\{[^}]*font-size:\s*0\.76rem/, "legal-updated revisado");
+});
+
+test("copy de diseño de juego unificada: sin contradicciones de pagos/rolls", () => {
+  for (const page of ["index.html", "games/fling-ranch/index.html"]) {
+    const html = read(page);
+    for (const bad of [
+      /no paid random rolls/i,
+      /no paid rolls/i,
+      /no paid random items/i,
+      /no selling distance or rarity/i,
+      /skill over luck/i,
+      /buy a guaranteed legendary roll/i,
+      /0<\/strong><span>Paid random rolls/i,
+    ]) {
+      assert.ok(!bad.test(html), `${page}: copy contradictoria (${bad})`);
+    }
+    assert.match(html, /no pay-to-win|pay-to-win/i, `${page}: falta la promesa unificada de no pay-to-win`);
+  }
+
+  const hub = read("index.html");
+  const game = read("games/fling-ranch/index.html");
+  assert.match(hub, /Distance decides rarity/);
+  assert.match(hub, /Pay-to-win boosts/);
+  assert.match(hub, /Nothing sold for real money changes your fling distance or guarantees a rarity band/);
+  assert.match(game, /Nothing sold for real money changes the band/);
+  assert.match(game, /100,000 in-game coins/);
+  assert.match(game, /purchases are not enabled while the game is in development/);
+  assert.match(game, /No pay-to-win: nothing sold for real money changes your fling distance or guarantees a rarity band/);
+  assert.match(game, /Royal Pass premium track stays locked while the game is in development/);
+});
+
+test("devlog con secuencia de builds coherente y ancla correcta", () => {
+  const hub = read("index.html");
+  const versions = [...hub.matchAll(/Build v([\d.]+)/g)].map((m) => m[1]);
+  assert.ok(versions.length >= 3, "faltan entradas de devlog");
+  for (const version of versions) {
+    assert.match(version, /^\d+$/, `versión no normalizada: v${version}`);
+  }
+  const numbers = versions.map(Number);
+  for (let i = 1; i < numbers.length; i += 1) {
+    assert.ok(numbers[i] < numbers[i - 1], `secuencia de builds no descendente: ${versions.join(", ")}`);
+  }
+  assert.match(hub, /href="games\/fling-ranch\/#captures"/, "devlog del HUD sin ancla a las capturas");
+  assert.ok(!/See it in the game/.test(hub), "texto de ancla ambiguo en el devlog");
+  assert.match(read("games/fling-ranch/index.html"), /id="captures"/, "la página del juego no tiene #captures");
+});
+
+test("erratas, aria-label con rol, año dinámico en 404 y contraste", () => {
+  for (const page of htmlFiles) {
+    const html = read(page);
+    assert.ok(!/mystical/i.test(html), `${page}: dice "mystical" en vez de "mythical"`);
+    const badDivs = html.match(/<div\b(?![^>]*\brole=)[^>]*aria-label=/gi) || [];
+    assert.equal(badDivs.length, 0, `${page}: div con aria-label sin role: ${badDivs[0] || ""}`);
+  }
+  const game = read("games/fling-ranch/index.html");
+  assert.equal((game.match(/mythical raid boss/g) || []).length, 2, "faltan las 2 menciones a mythical raid boss");
+
+  const notFound = read("404.html");
+  assert.match(notFound, /<span id="year">\d{4}<\/span>/, "404 sin año dinámico");
+  assert.ok(!/©\s*2026/.test(notFound), "404 con año fijo");
+  assert.match(notFound, /<script src="\/rockyet-games\/assets\/js\/core\.js"><\/script>/, "404 sin core.js del año");
+  assert.match(read("assets/js/core.js"), /getElementById\("year"\)/);
+});
+
+test("legales describen el mecanismo real de waitlist/contacto", () => {
+  const privacy = read("privacy.html");
+  const terms = read("terms.html");
+  const cookies = read("cookies.html");
+  assert.match(privacy, /non-interactive[\s\S]{0,80}Coming soon|Coming soon[\s\S]{0,80}non-interactive/i);
+  assert.match(privacy, /waitlist button only becomes a clickable link when a channel is configured/i);
+  assert.match(privacy, /data-contact-empty/, "privacy sin texto honesto de contacto");
+  assert.match(privacy, /data-contact-line/, "privacy sin línea de contacto dinámica");
+  assert.match(privacy, /data-contact /, "privacy sin slot de contacto");
+  assert.match(terms, /data-contact-empty/);
+  assert.match(terms, /data-contact-line/);
+  assert.match(terms, /not clickable/i);
+  assert.match(cookies, /waitlist and contact links/i);
+  for (const [name, html] of [["privacy.html", privacy], ["cookies.html", cookies], ["terms.html", terms]]) {
+    assert.match(html, /Last updated · December 21, 2026/, `${name}: fecha de actualización desfasada`);
+    assert.match(html, /data-contact data-contact-label="Email the studio" hidden/, `${name}: footer sin contacto`);
+  }
+});
+
