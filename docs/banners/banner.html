@@ -367,10 +367,14 @@
     const BRAND = `
       <div class="brandmark">
         <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
-          <rect x="2" y="2" width="60" height="60" rx="18" fill="#09060d" stroke="#8cff3f" stroke-width="2.5"/>
-          <path d="M11 45c5.5-27 36.5-27 42 0" stroke="#8cff3f" stroke-width="4.5" stroke-linecap="round"/>
-          <circle cx="32" cy="25.5" r="5.5" fill="#f6f1ff"/>
-          <path d="M10 47.5h44" stroke="#ff3355" stroke-width="2.5" stroke-linecap="round" opacity=".6"/>
+          <defs>
+    <linearGradient id="r" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d9b3ff"/><stop offset=".45" stop-color="#a858ff"/><stop offset="1" stop-color="#7a33ff"/></linearGradient>
+  </defs>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="17" fill="#170a2b" stroke="#a24bff" stroke-width="2"/>
+  <g transform="translate(32 32) scale(0.066) translate(-540 -540) translate(85 0) skewX(-10)">
+    <path fill-rule="evenodd" d="M310 250H670L790 370V520L690 620H470V830H310ZM470 390V490H600L635 455V425L600 390Z" fill="url(#r)"/>
+    <path d="M500 655H680L830 830H650Z" fill="#a6ff4a"/>
+  </g>
         </svg>
         <div><strong>Rockyet Games</strong><span>Estudio independiente</span></div>
       </div>`;
