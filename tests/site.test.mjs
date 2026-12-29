@@ -10,6 +10,7 @@ const ROOT = resolve(import.meta.dirname, "..");
 const PAGES = [
   "index.html",
   "games/fling-ranch/index.html",
+  "novedades.html",
   "404.html",
   "privacy.html",
   "cookies.html",
@@ -313,7 +314,7 @@ test("boot.js externaliza la clase js y se carga temprano en las páginas con co
   assert.ok(existsSync(resolve(ROOT, boot)), "falta assets/js/boot.js");
   assert.match(read(boot), /classList\.add\("js"\)/, "boot.js no marca la clase js");
 
-  for (const page of ["index.html", "games/fling-ranch/index.html", "privacy.html", "cookies.html", "terms.html"]) {
+  for (const page of ["index.html", "games/fling-ranch/index.html", "novedades.html", "privacy.html", "cookies.html", "terms.html"]) {
     const html = read(page);
     assert.match(
       html,
@@ -414,6 +415,7 @@ test("sitemap incluye hub, juego y páginas legales", () => {
   for (const path of [
     "https://rockyet12.github.io/rockyet-games/",
     "https://rockyet12.github.io/rockyet-games/games/fling-ranch/",
+    "https://rockyet12.github.io/rockyet-games/novedades.html",
     "https://rockyet12.github.io/rockyet-games/privacy.html",
     "https://rockyet12.github.io/rockyet-games/cookies.html",
     "https://rockyet12.github.io/rockyet-games/terms.html",
@@ -432,7 +434,7 @@ test("los vendors no usan eval ni new Function (compatibles con CSP sin unsafe-e
 
 test("el workflow de deploy publica las páginas legales", () => {
   const workflow = read(".github/workflows/deploy.yml");
-  for (const file of ["index.html", "404.html", "privacy.html", "cookies.html", "terms.html", "robots.txt", "sitemap.xml"]) {
+  for (const file of ["index.html", "novedades.html", "404.html", "privacy.html", "cookies.html", "terms.html", "robots.txt", "sitemap.xml"]) {
     assert.ok(workflow.includes(file), `deploy.yml no copia ${file}`);
   }
 });
@@ -838,4 +840,12 @@ test("mini demo: rarezas y distancias coinciden con los límites del juego", () 
   assert.ok(distanceFor(SWEET, 45, -1) >= 650, "el tiro perfecto debe llegar a Mítico aun con viento en contra");
   assert.ok(distanceFor(0, 45, -1) > 0, "la distancia nunca es negativa");
   assert.ok(distanceFor(1, 45, 0) < distanceFor(SWEET, 45, 0), "pasarse de carga debe penalizar");
+});
+
+test("hub y novedades enlazan al perfil tech", () => {
+  for (const page of ["index.html", "novedades.html"]) {
+    const html = read(page);
+    assert.match(html, /href="https:\/\/rockyet12\.github\.io\/portfolio\/"/, `${page}: sin portafolio`);
+    assert.match(html, /href="https:\/\/www\.instagram\.com\/rocky\.tech777"/, `${page}: sin Instagram tech`);
+  }
 });

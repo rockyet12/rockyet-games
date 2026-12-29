@@ -661,3 +661,19 @@
 .stat-card strong { text-shadow: 0 0 34px rgba(140, 255, 63, 0.45); }
 .update-card, .principle { transition: border-color 0.3s var(--ease), box-shadow 0.3s var(--ease); }
 .update-card:hover, .principle:hover { border-color: var(--line-gold); box-shadow: 0 0 50px -18px rgba(140, 255, 63, 0.6); }
+
+/* Novedades y enlace al perfil tech */
+.updates-more { margin: 2rem 0 0; }
+.dev-card { margin: clamp(2rem, 4vw, 3rem) 0 0; }
+.dev-links { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.posts { display: grid; gap: clamp(3rem, 7vw, 6rem); padding-block: clamp(2.5rem, 5vw, 4rem) clamp(4rem, 8vw, 7rem); }
+.post { display: grid; gap: 1.5rem; align-items: center; scroll-margin-top: 6rem; }
+.post > * { min-width: 0; }
+.post img { width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--line-gold); box-shadow: 0 0 60px -24px rgba(140, 255, 63, 0.5); }
+.post h2 { margin: 1rem 0; font-size: clamp(1.9rem, 4vw, 3rem); }
+.post p { margin: 0 0 0.85rem; color: var(--cream-dim); line-height: 1.65; }
+.post p strong { color: var(--cream); }
+@media (min-width: 860px) {
+  .post { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(2rem, 5vw, 4.5rem); }
+  .post:nth-of-type(even) img { order: 2; }
+}
