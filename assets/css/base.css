@@ -844,6 +844,37 @@ main, .site-header, .site-footer { position: relative; z-index: 1; }
 /* --------------------------------------------------------------------------
    12. Menos movimiento (accesibilidad)
    -------------------------------------------------------------------------- */
+main { overflow-x: clip; }
+@media (max-width: 479px) { .btn-lg { white-space: normal; line-height: 1.2; text-align: center; } }
+
+/* Cinta de neón, brillo de botones y títulos (compartido por hub y juego). */
+.ticker {
+  z-index: 3;
+  width: 104%;
+  margin: -0.6rem -2% -0.9rem;
+  padding: 1rem 0;
+  transform: rotate(-1.1deg);
+  background: linear-gradient(90deg, #44b81e, #8cff3f 30%, #d6ffb0 50%, #8cff3f 70%, #44b81e);
+  color: var(--ink);
+  border: 0;
+  box-shadow: 0 0 60px -8px rgba(140, 255, 63, 0.55);
+}
+.ticker-track { animation-duration: 28s; }
+.ticker-set span { font-size: clamp(1.1rem, 2vw, 1.5rem); }
+.ticker-set span::after { color: #a30f2c; }
+.btn-gold { position: relative; overflow: hidden; }
+.btn-gold:not(.is-disabled)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.75) 50%, transparent 62%);
+  transform: translateX(-110%);
+  animation: shine 4.5s ease-in-out infinite;
+  pointer-events: none;
+}
+.section h2 em { color: var(--gold); font-weight: 500; text-shadow: 0 0 42px rgba(140, 255, 63, 0.5); }
+@keyframes shine { 0%, 62% { transform: translateX(-110%); } 88%, 100% { transform: translateX(110%); } }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {

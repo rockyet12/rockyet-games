@@ -171,10 +171,10 @@ test("el estado Coming soon es visible sin links configurados", () => {
   assert.equal(sandbox.window.ROCKYET.links.game, "", "game debe empezar vacío (Coming soon)");
   const hub = read("index.html");
   const game = read("games/fling-ranch/index.html");
-  assert.match(hub, /Coming soon/);
-  assert.match(game, /Coming soon —|Play on Roblox — coming soon|Coming soon/);
-  assert.match(hub, /data-empty-label="Play on Roblox — coming soon"/);
-  assert.match(game, /data-empty-label="Play on Roblox — coming soon"/);
+  assert.match(hub, /Próximamente/);
+  assert.match(game, /Próximamente/);
+  assert.match(hub, /data-empty-label="Jugar en Roblox — próximamente"/);
+  assert.match(game, /data-empty-label="Jugar en Roblox — próximamente"/);
 });
 
 test("robots.txt y sitemap.xml apuntan al dominio de GitHub Pages", () => {
@@ -188,7 +188,7 @@ test("las páginas no contienen placeholders sin terminar ni comentarios TODO", 
   for (const page of htmlFiles) {
     const html = read(page);
     for (const bad of ["TODO", "FIXME", "lorem ipsum", "REPLACE_ME"]) {
-      assert.ok(!html.toLowerCase().includes(bad.toLowerCase()), `${page}: contiene "${bad}"`);
+      assert.ok(!(bad === "TODO" ? /\bTODO\b/.test(html) : html.toLowerCase().includes(bad.toLowerCase())), `${page}: contiene "${bad}"`);
     }
   }
 });
@@ -380,23 +380,23 @@ test("páginas legales honestas y consistentes con el sitio", () => {
     assert.match(html, /name="description" content="[^"]{40,}"/, `${name}: sin description`);
     assert.match(html, /rel="canonical" href="https:\/\/rockyet12\.github\.io\/rockyet-games\//, `${name}: sin canonical`);
     assert.match(html, /href="assets\/css\/legal\.css"/, `${name}: sin estilos legales`);
-    assert.match(html, /Last updated/, `${name}: sin fecha de actualización`);
+    assert.match(html, /Última actualización/, `${name}: sin fecha de actualización`);
     assert.match(html, /class="site-footer"/, `${name}: sin footer compartido`);
     assert.match(html, /class="site-header"/, `${name}: sin header compartido`);
   }
 
   assert.match(privacy, /Google Fonts/);
   assert.match(privacy, /GitHub Pages/);
-  assert.match(privacy, /analytics/i);
-  assert.match(privacy, /no cookies|does not use cookies|does not set cookies/i);
+  assert.match(privacy, /analítica/i);
+  assert.match(privacy, /no usa cookies|no crea cookies/i);
   assert.match(privacy, /Roblox Corporation/);
 
-  assert.match(cookies, /does not set cookies/i);
-  assert.match(cookies, /consent banner/i);
+  assert.match(cookies, /no crea cookies/i);
+  assert.match(cookies, /aviso de consentimiento/i);
   assert.match(cookies, /Google Fonts/);
 
-  assert.match(terms, /not published on Roblox yet/i);
-  assert.match(terms, /not affiliated with, endorsed by or sponsored by Roblox Corporation/i);
+  assert.match(terms, /todavía no está publicado en Roblox/i);
+  assert.match(terms, /no están afiliados a Roblox Corporation ni cuentan con su respaldo o patrocinio/i);
 
   // Si algún día se agrega analítica real, este test obliga a actualizar
   // políticas y consentimiento en el mismo cambio.
@@ -671,15 +671,15 @@ test("los CTA de waitlist, contacto y Discord son condicionales en el HTML", () 
     const waitlistCtas = html.match(/<a\b[^>]*data-link="waitlist"[^>]*>/gi) || [];
     assert.ok(waitlistCtas.length >= 1, `${name}: falta CTA de waitlist`);
     for (const cta of waitlistCtas) {
-      assert.match(cta, /data-empty-label="[^"]*coming soon[^"]*"/i, `${name}: CTA de waitlist sin estado honesto`);
+      assert.match(cta, /data-empty-label="[^"]*próximamente[^"]*"/i, `${name}: CTA de waitlist sin estado honesto`);
       assert.match(cta, /data-ready-label="[^"]+"/, `${name}: CTA de waitlist sin label activo`);
       assert.match(cta, /data-email-label="[^"]+"/, `${name}: CTA de waitlist sin fallback de email`);
       assert.match(cta, /aria-disabled="true"/, `${name}: CTA de waitlist debe arrancar deshabilitado`);
       assert.ok(!/\bhref\s*=/.test(cta), `${name}: CTA de waitlist no debe ser link sin canal`);
     }
     assert.match(html, /data-channel-empty/, `${name}: falta el aviso honesto de canal vacío`);
-    assert.match(html, /data-contact data-contact-label="Email the studio" hidden/, `${name}: footer sin slot de contacto`);
-    assert.match(html, /data-empty-label="Discord · soon"/, `${name}: el botón Discord debe decir "soon"`);
+    assert.match(html, /data-contact data-contact-label="Escribir al estudio" hidden/, `${name}: footer sin slot de contacto`);
+    assert.match(html, /data-empty-label="Discord · pronto"/, `${name}: el botón Discord debe decir "pronto"`);
     assert.ok(
       !/data-empty-label="Discord"/.test(html),
       `${name}: el botón Discord no puede prometer un canal inexistente`
@@ -744,7 +744,7 @@ test("copy de diseño de juego unificada: sin contradicciones de pagos/rolls", (
   for (const page of ["index.html", "games/fling-ranch/index.html"]) {
     const html = read(page);
     for (const bad of [
-      /no paid random rolls/i,
+      /no paid random rolls|sin tiradas pagas|sin sorteos pagos/i,
       /no paid rolls/i,
       /no paid random items/i,
       /no selling distance or rarity/i,
@@ -755,17 +755,17 @@ test("copy de diseño de juego unificada: sin contradicciones de pagos/rolls", (
       assert.ok(!bad.test(html), `${page}: copy contradictoria (${bad})`);
     }
     // El catálogo del juego prevé huevos por Robux: no prometer que pagar nunca afecta la rareza.
-    assert.ok(!/pay-to-win|nothing sold for real money/i.test(html), `${page}: promesa de pagos que el juego no puede garantizar`);
+    assert.ok(!/pay-to-win|nothing sold for real money|pagar nunca/i.test(html), `${page}: promesa de pagos que el juego no puede garantizar`);
   }
 
   const hub = read("index.html");
   const game = read("games/fling-ranch/index.html");
-  assert.match(hub, /Distance decides rarity/);
-  assert.match(hub, /Purchases are not enabled/);
-  assert.match(game, /100,000 in-game coins/);
-  assert.match(game, /purchases are not enabled while the game is in development/);
-  assert.match(game, /If paid items are added later, they will be listed clearly in the game/);
-  assert.match(game, /Royal Pass premium track stays locked/);
+  assert.match(hub, /La distancia decide la rareza/);
+  assert.match(hub, /Las compras no están activas/);
+  assert.match(game, /100\.000 monedas del juego/);
+  assert.match(game, /las compras no están activas mientras el juego está en desarrollo/);
+  assert.match(game, /Si más adelante hay objetos pagos, se mostrarán con claridad dentro del juego/);
+  assert.match(game, /camino premium del Pase Real sigue bloqueado/);
 });
 
 test("devlog con secuencia de builds coherente y ancla correcta", () => {
@@ -792,7 +792,7 @@ test("erratas, aria-label con rol, año dinámico en 404 y contraste", () => {
     assert.equal(badDivs.length, 0, `${page}: div con aria-label sin role: ${badDivs[0] || ""}`);
   }
   const game = read("games/fling-ranch/index.html");
-  assert.equal((game.match(/mythical raid boss/g) || []).length, 2, "faltan las 2 menciones a mythical raid boss");
+  assert.equal((game.match(/jefe mítico/g) || []).length, 2, "faltan las 2 menciones al jefe mítico");
 
   const notFound = read("404.html");
   assert.match(notFound, /<span id="year">\d{4}<\/span>/, "404 sin año dinámico");
@@ -805,18 +805,37 @@ test("legales describen el mecanismo real de waitlist/contacto", () => {
   const privacy = read("privacy.html");
   const terms = read("terms.html");
   const cookies = read("cookies.html");
-  assert.match(privacy, /non-interactive[\s\S]{0,80}Coming soon|Coming soon[\s\S]{0,80}non-interactive/i);
-  assert.match(privacy, /waitlist button only becomes a clickable link when a channel is configured/i);
+  assert.match(privacy, /Próximamente[\s\S]{0,80}no es interactivo/i);
+  assert.match(privacy, /lista de espera solo se convierte en enlace cuando hay un canal configurado/i);
   assert.match(privacy, /data-contact-empty/, "privacy sin texto honesto de contacto");
   assert.match(privacy, /data-contact-line/, "privacy sin línea de contacto dinámica");
   assert.match(privacy, /data-contact /, "privacy sin slot de contacto");
   assert.match(terms, /data-contact-empty/);
   assert.match(terms, /data-contact-line/);
-  assert.match(terms, /not clickable/i);
-  assert.match(cookies, /waitlist and contact links/i);
+  assert.match(terms, /no se puede hacer clic/i);
+  assert.match(cookies, /lista de espera y contacto/i);
   for (const [name, html] of [["privacy.html", privacy], ["cookies.html", cookies], ["terms.html", terms]]) {
-    assert.match(html, /Last updated · December 21, 2026/, `${name}: fecha de actualización desfasada`);
-    assert.match(html, /data-contact data-contact-label="Email the studio" hidden/, `${name}: footer sin contacto`);
+    assert.match(html, /Última actualización · 29 de diciembre de 2026/, `${name}: fecha de actualización desfasada`);
+    assert.match(html, /data-contact data-contact-label="Escribir al estudio" hidden/, `${name}: footer sin contacto`);
   }
 });
 
+
+test("todas las páginas están en español", () => {
+  for (const page of PAGES) {
+    const html = read(page);
+    assert.match(html, /<html lang="es">/, `${page}: lang incorrecto`);
+    assert.ok(!/coming soon|skip to content|\bthe ranch\b|not affiliated/i.test(html), `${page}: quedó copy en inglés`);
+  }
+});
+
+test("mini demo: rarezas y distancias coinciden con los límites del juego", () => {
+  const sandbox = { window: {}, document: { getElementById: () => null } };
+  vm.runInNewContext(read("assets/js/fling.js"), sandbox);
+  const { bandFor, distanceFor, SWEET } = sandbox.window.FLING_DEMO;
+  const limits = [[0, "Común"], [59, "Común"], [60, "Poco común"], [139, "Poco común"], [140, "Raro"], [260, "Épico"], [419, "Épico"], [420, "Legendario"], [649, "Legendario"], [650, "Mítico"], [900, "Mítico"]];
+  for (const [studs, name] of limits) assert.equal(bandFor(studs).name, name, `${studs} studs`);
+  assert.ok(distanceFor(SWEET, 45, -1) >= 650, "el tiro perfecto debe llegar a Mítico aun con viento en contra");
+  assert.ok(distanceFor(0, 45, -1) > 0, "la distancia nunca es negativa");
+  assert.ok(distanceFor(1, 45, 0) < distanceFor(SWEET, 45, 0), "pasarse de carga debe penalizar");
+});

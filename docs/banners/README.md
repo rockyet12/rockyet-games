@@ -9,7 +9,7 @@ Banners y artes promocionales del juego en la paleta **Neon Vineyard** (negro `#
 | `keyart_v2_16x9.jpg` | 1344×768 | Hero del juego, hub, `og:image` base y card destacada |
 | `keyart_v2_9x16.jpg` | 1080×1920 | Póster vertical (card flotante del hub, historias) |
 | `thumbnail_v2_a_1920x1080.jpg/.png` | 1920×1080 | Thumbnail principal (YouTube/Roblox): título + chips |
-| `thumbnail_v2_b_1920x1080.jpg/.png` | 1920×1080 | Thumbnail alternativo: "Fling. Collect. Train." + Founder Gift |
+| `thumbnail_v2_b_1920x1080.jpg/.png` | 1920×1080 | Thumbnail alternativo: "Lanza. Colecciona. Entrena." + regalo de fundador |
 | `tiktok_cover_v2.png` | 1080×1920 | Portada TikTok/Reels (zona inferior libre para la UI) |
 | `banner_square_1080x1080.jpg/.png` | 1080×1080 | Post cuadrado (Instagram feed) |
 | `og_1200x630.jpg` | 1200×630 | Preview de enlaces (OG/Twitter) en hub y página del juego |
@@ -62,6 +62,6 @@ Banners y artes promocionales del juego en la paleta **Neon Vineyard** (negro `#
 
 ## Notas de uso
 
-- Textos visibles al jugador siempre en **inglés**; comentarios, docs y prompts en **español** (el prompt de imagen va en inglés porque el modelo responde mejor).
-- Evitar claims de fecha de lanzamiento: todo dice **Coming soon on Roblox** / **Founder gift before launch**.
+- Textos visibles al jugador siempre en **español**; comentarios, docs y prompts en **español** (el prompt de imagen va en inglés porque el modelo responde mejor).
+- Evitar claims de fecha de lanzamiento: todo dice **Próximamente en Roblox** / **Regalo antes del lanzamiento**.
 - Si se cambia el arte base, regenerar todos los formatos desde `banner.html` para mantener tipografía y paleta consistentes, y correr `node --test tests/site.test.mjs`.

@@ -1,6 +1,6 @@
 // Lógica compartida del sitio (sin dependencias externas).
 // - Aplica los links de window.ROCKYET.links a [data-link]; si están vacíos,
-//   el CTA queda "Coming soon" sin href (no clickeable, fuera del tab order).
+//   el CTA queda "Próximamente" sin href (no clickeable, fuera del tab order).
 // - Muestra waitlist / contacto sólo si hay un canal configurado.
 // - Menú mobile, stagger de reveals, contadores, FAQ, compartir y header.
 (() => {
@@ -31,11 +31,11 @@
   };
 
   // ---------------------------------------------------------------------------
-  // Links configurables: si no hay URL, la fila/tarjeta queda "Coming soon".
+  // Links configurables: si no hay URL, la fila/tarjeta queda "Próximamente".
   // Seguridad: config.js es local, pero las URLs se validan igual (allowlist):
   // solo https:// para links externos y un email básico para mailto:. Cualquier
   // valor raro (javascript:, data:, vbscript:, rutas, comillas...) se descarta
-  // y el elemento cae al estado "Coming soon".
+  // y el elemento cae al estado "Próximamente".
   // ---------------------------------------------------------------------------
   const SAFE_HTTPS_URL = /^https:\/\/[^\s"'<>\\]+$/i;
   const SAFE_EMAIL = /^[^\s@<>"'\\]+@[^\s@<>"'\\]+\.[^\s@<>"'\\]+$/;
@@ -118,13 +118,13 @@
       return;
     }
 
-    // Sin URL ni destino: estado "Coming soon" honesto y no clickeable.
+    // Sin URL ni destino: estado "Próximamente" honesto y no clickeable.
     disableLink(el, el.dataset.emptyLabel);
   });
 
   // ---------------------------------------------------------------------------
   // Canales opcionales (waitlist / email): sólo se muestran si hay algo real
-  // configurado. Si no, la UI dice "Coming soon" y no promete suscribirse.
+  // configurado. Si no, la UI dice "Próximamente" y no promete suscribirse.
   // ---------------------------------------------------------------------------
   const emailUrl = normalizeLink("email", config.email);
   const hasChannel = Boolean(normalizeLink("waitlist", config.waitlist) || emailUrl);
@@ -173,12 +173,12 @@
     if (!nav?.classList.contains("open")) return;
     nav.classList.remove("open");
     navToggle?.setAttribute("aria-expanded", "false");
-    navToggle?.setAttribute("aria-label", "Open menu");
+    navToggle?.setAttribute("aria-label", "Abrir menú");
   };
   navToggle?.addEventListener("click", () => {
     const open = nav?.classList.toggle("open");
     navToggle.setAttribute("aria-expanded", open ? "true" : "false");
-    navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    navToggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
   });
   nav?.querySelectorAll("a").forEach((a) => a.addEventListener("click", closeNav));
   window.addEventListener("keydown", (e) => {
@@ -356,7 +356,7 @@
       const title = document.title;
       const text = document.querySelector('meta[name="description"]')?.content || title;
       const url = window.location.href;
-      const message = btn.dataset.shareMessage || "Link copied to clipboard";
+      const message = btn.dataset.shareMessage || "Enlace copiado";
 
       if (navigator.share) {
         try {
@@ -368,7 +368,7 @@
       }
 
       const ok = await copyText(url);
-      showToast(ok ? message : "Copy the link from the address bar");
+      showToast(ok ? message : "Copia el enlace desde la barra de direcciones");
     });
   });
 

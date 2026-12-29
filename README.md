@@ -11,8 +11,8 @@ Sitio estático de promoción para el estudio **Rockyet Games** y su primer jueg
 | `/` | Hub de estudio: hero animado, juego destacado, estantería de títulos, estudio, devlog y comunidad. | Presentar el estudio y empujar al jugador a explorar Fling Ranch y seguir los canales sociales. |
 | `/games/fling-ranch/` | Landing completa del juego: loop, capturas reales, mundo/islas, rareza, modos, rancho, jefe semanal, Founder Gift, roadmap y FAQ. | Convertir visitas en interesados: jugar cuando salga (CTA configurable) y compartir. |
 | `/404.html` | Página de error on-brand. | Devolver al visitante al hub o al juego. |
-| `/privacy.html` | Política de privacidad (en inglés). | Explicar con honestidad que no hay analítica/cookies y qué terceros intervienen (GitHub Pages, Google Fonts, links externos). |
-| `/cookies.html` | Política de cookies (en inglés). | Documentar que el sitio no setea cookies ni storage y por qué no hay banner de consentimiento. |
+| `/privacy.html` | Política de privacidad (en español). | Explicar con honestidad que no hay analítica/cookies y qué terceros intervienen (GitHub Pages, Google Fonts, links externos). |
+| `/cookies.html` | Política de cookies (en español). | Documentar que el sitio no setea cookies ni storage y por qué no hay banner de consentimiento. |
 | `/terms.html` | Términos de uso del sitio promocional. | Cubrir contenido "coming soon", links de terceros, propiedad intelectual y no afiliación con Roblox. |
 | `sitemap.xml` / `robots.txt` | SEO técnico para indexación. | Aparecer en búsquedas y previews. |
 

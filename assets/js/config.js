@@ -1,5 +1,5 @@
-// Configuración central del sitio (comentarios en español, copy visible en inglés).
-// Dejá vacío lo que todavía no exista: la UI muestra "Coming soon" sin romperse
+// Configuración central del sitio (comentarios en español, copy visible en español).
+// Dejá vacío lo que todavía no exista: la UI muestra "Próximamente" sin romperse
 // (los CTA quedan sin href, no clickeables y fuera del tab order).
 window.ROCKYET = {
   studio: {
@@ -7,7 +7,7 @@ window.ROCKYET = {
     siteUrl: "https://rockyet12.github.io/rockyet-games/",
   },
   links: {
-    game: "", // Experiencia de Fling Ranch en Roblox (cuando se publique) -> "Play on Roblox"
+    game: "", // Experiencia de Fling Ranch en Roblox (cuando se publique) -> "Jugar en Roblox"
     group: "", // Comunidad de Roblox (roblox.com/communities/<id>)
     discord: "",
     tiktok: "",
