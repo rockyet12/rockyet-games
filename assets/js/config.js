@@ -11,7 +11,8 @@ window.ROCKYET = {
     group: "", // Comunidad de Roblox (roblox.com/communities/<id>)
     discord: "",
     tiktok: "",
-    instagram: "",
+    instagram: "https://www.instagram.com/rocky.games7777/",
+    x: "https://x.com/Rockygames7777",
     youtube: "",
     waitlist: "", // Formulario de lista de espera / playtest (https://..., Formspree, Google Form...)
     email: "", // Correo de contacto para prensa o dudas (se usa como mailto; también cubre el CTA de waitlist)

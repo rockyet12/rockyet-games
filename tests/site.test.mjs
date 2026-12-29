@@ -121,7 +121,7 @@ test("config.js expone window.ROCKYET.links con las claves esperadas", () => {
   const rockyet = sandbox.window.ROCKYET;
   assert.ok(rockyet, "no se definió window.ROCKYET");
   assert.ok(rockyet.studio && typeof rockyet.studio.name === "string");
-  for (const key of ["game", "group", "discord", "tiktok", "instagram", "youtube", "waitlist", "email"]) {
+  for (const key of ["game", "group", "discord", "tiktok", "instagram", "x", "youtube", "waitlist", "email"]) {
     assert.ok(key in rockyet.links, `falta links.${key}`);
     assert.equal(typeof rockyet.links[key], "string", `links.${key} debe ser string`);
   }
