@@ -754,19 +754,18 @@ test("copy de diseño de juego unificada: sin contradicciones de pagos/rolls", (
     ]) {
       assert.ok(!bad.test(html), `${page}: copy contradictoria (${bad})`);
     }
-    assert.match(html, /no pay-to-win|pay-to-win/i, `${page}: falta la promesa unificada de no pay-to-win`);
+    // El catálogo del juego prevé huevos por Robux: no prometer que pagar nunca afecta la rareza.
+    assert.ok(!/pay-to-win|nothing sold for real money/i.test(html), `${page}: promesa de pagos que el juego no puede garantizar`);
   }
 
   const hub = read("index.html");
   const game = read("games/fling-ranch/index.html");
   assert.match(hub, /Distance decides rarity/);
-  assert.match(hub, /Pay-to-win boosts/);
-  assert.match(hub, /Nothing sold for real money changes your fling distance or guarantees a rarity band/);
-  assert.match(game, /Nothing sold for real money changes the band/);
+  assert.match(hub, /Purchases are not enabled/);
   assert.match(game, /100,000 in-game coins/);
   assert.match(game, /purchases are not enabled while the game is in development/);
-  assert.match(game, /No pay-to-win: nothing sold for real money changes your fling distance or guarantees a rarity band/);
-  assert.match(game, /Royal Pass premium track stays locked while the game is in development/);
+  assert.match(game, /If paid items are added later, they will be listed clearly in the game/);
+  assert.match(game, /Royal Pass premium track stays locked/);
 });
 
 test("devlog con secuencia de builds coherente y ancla correcta", () => {
