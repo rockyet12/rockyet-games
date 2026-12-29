@@ -3,7 +3,7 @@
    Hereda tokens, header/footer, ticker, hero-stats y comunidad de base.css.
    Secciones propias: hero, loop, capturas, statement, mundo, rareza, modos,
    rancho, jefe, founder gift, roadmap y FAQ.
-   Paleta "Neon Vineyard": negro, morado vino, verde neón y rojo.
+   Paleta de marca: morado profundo, violeta y verde neón.
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
@@ -14,7 +14,7 @@
   overflow: clip;
   background:
     radial-gradient(70% 60% at 80% 6%, rgba(140, 255, 63, 0.09), transparent 62%),
-    radial-gradient(58% 54% at 4% 22%, rgba(111, 33, 73, 0.42), transparent 60%),
+    radial-gradient(58% 54% at 4% 22%, rgba(106, 27, 255, 0.42), transparent 60%),
     var(--bg);
 }
 
@@ -41,13 +41,13 @@
   font-size: clamp(3.4rem, 16.5vw, 5.6rem);
   font-weight: 600;
   line-height: 0.86;
-  letter-spacing: -0.035em;
+  letter-spacing: 0;
 }
 .hero h1 em {
-  font-style: italic;
+  font-style: normal;
   font-weight: 500;
   color: var(--gold);
-  background: linear-gradient(135deg, var(--gold-soft) 0%, var(--gold) 55%, var(--gold-deep) 100%);
+  background: linear-gradient(120deg, #e3c8ff, var(--violet-soft) 45%, var(--violet));
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -99,7 +99,7 @@
   padding: 0.4rem 0.75rem;
   border-radius: 999px;
   border: 1px solid rgba(246, 241, 255, 0.2);
-  background: rgba(7, 6, 10, 0.66);
+  background: rgba(13, 6, 25, 0.66);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   color: var(--cream);
@@ -178,7 +178,7 @@
   flex-wrap: wrap;
   gap: 0.5rem 1rem;
 }
-.step-body h3 { font-size: 1.7rem; line-height: 1.05; letter-spacing: -0.02em; }
+.step-body h3 { font-size: 1.7rem; line-height: 1.05; letter-spacing: 0; }
 .step-tag {
   color: var(--gold);
   font-size: 0.75rem;
@@ -208,7 +208,7 @@
 .captures {
   position: relative;
   background:
-    radial-gradient(120% 120% at 10% 0%, rgba(111, 33, 73, 0.4), transparent 55%),
+    radial-gradient(120% 120% at 10% 0%, rgba(106, 27, 255, 0.4), transparent 55%),
     var(--bg-soft);
   color: var(--cream);
   border-block: 1px solid var(--line-soft);
@@ -313,7 +313,7 @@
   width: 34rem;
   height: 34rem;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(168, 72, 127, 0.25), transparent 65%);
+  background: radial-gradient(circle, rgba(162, 75, 255, 0.25), transparent 65%);
   pointer-events: none;
 }
 .statement .wrap { position: relative; }
@@ -323,17 +323,17 @@
   font-weight: 500;
   font-size: clamp(2.1rem, 6.2vw, 4.8rem);
   line-height: 1.02;
-  letter-spacing: -0.03em;
+  letter-spacing: 0;
   color: var(--cream);
   text-wrap: balance;
 }
-.statement-quote em { font-style: italic; color: var(--gold); }
+.statement-quote em { font-style: normal; color: var(--violet-soft); }
 
 /* --------------------------------------------------------------------------
    5. Mundo / islas
    -------------------------------------------------------------------------- */
 .world {
-  background: linear-gradient(180deg, rgba(111, 33, 73, 0.26), transparent 28%), var(--bg);
+  background: linear-gradient(180deg, rgba(106, 27, 255, 0.26), transparent 28%), var(--bg);
 }
 .zones-grid {
   display: grid;
@@ -345,7 +345,7 @@
   flex-direction: column;
   gap: 0.7rem;
   padding: clamp(1.4rem, 2.4vw, 1.75rem);
-  border-radius: 18px;
+  border-radius: 14px;
   border: 1px solid var(--line);
   background: rgba(246, 241, 255, 0.028);
   transition: border-color 0.3s var(--ease), transform 0.3s var(--ease);
@@ -357,7 +357,7 @@
   justify-content: space-between;
   gap: 1rem;
 }
-.zone-card h3 { font-size: 1.5rem; line-height: 1.08; letter-spacing: -0.015em; }
+.zone-card h3 { font-size: 1.5rem; line-height: 1.08; letter-spacing: 0; }
 .zone-tag {
   color: var(--gold);
   font-size: 0.75rem;
@@ -439,7 +439,7 @@
   font-weight: 600;
   font-size: 1.02rem;
   line-height: 1.1;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
   color: var(--band);
 }
 .bar { height: 5px; border-radius: 99px; background: rgba(246, 241, 255, 0.08); overflow: hidden; }
@@ -500,7 +500,7 @@
   margin: 0;
   padding: 0.55rem;
   border: 1px solid var(--line);
-  border-radius: 20px;
+  border-radius: 14px;
   background: rgba(246, 241, 255, 0.03);
 }
 .split-media img {
@@ -520,7 +520,7 @@
   text-transform: uppercase;
 }
 .split-copy .kicker { margin-bottom: 0.9rem; }
-.split-copy h2 { font-size: clamp(2.2rem, 4.6vw, 3.9rem); }
+.split-copy h2 { font-size: clamp(1.9rem, 3.2vw, 2.8rem); }
 .split-copy > p { margin: 1.25rem 0 0; max-width: 36rem; color: var(--cream-dim); font-size: 1rem; line-height: 1.65; }
 
 @media (min-width: 900px) {
@@ -532,7 +532,7 @@
    8. Modos (PvP, parkour, trading, huevos)
    -------------------------------------------------------------------------- */
 .modes {
-  background: linear-gradient(180deg, rgba(111, 33, 73, 0.3), transparent 32%), var(--bg-soft);
+  background: linear-gradient(180deg, rgba(106, 27, 255, 0.3), transparent 32%), var(--bg-soft);
   border-block: 1px solid var(--line-soft);
 }
 .modes-grid {
@@ -545,7 +545,7 @@
   flex-direction: column;
   min-height: 248px;
   padding: clamp(1.4rem, 2.4vw, 1.7rem);
-  border-radius: 18px;
+  border-radius: 14px;
   border: 1px solid var(--line);
   background: rgba(246, 241, 255, 0.03);
   transition: border-color 0.3s var(--ease), transform 0.3s var(--ease);
@@ -558,7 +558,7 @@
   color: var(--gold);
   font-variant-numeric: tabular-nums;
 }
-.mode-card h3 { margin: 0.8rem 0 0.5rem; font-size: 1.4rem; line-height: 1.1; letter-spacing: -0.015em; }
+.mode-card h3 { margin: 0.8rem 0 0.5rem; font-size: 1.4rem; line-height: 1.1; letter-spacing: 0; }
 .mode-card p { color: var(--cream-dim); font-size: 0.89rem; line-height: 1.58; }
 .mode-facts {
   margin: auto 0 0;
@@ -594,7 +594,7 @@
   overflow: clip;
   padding-block: clamp(3.5rem, 8vw, 6.75rem);
   color: var(--cream);
-  background: radial-gradient(120% 140% at 10% 0%, #7a2450 0%, #4a122f 40%, #1c0714 100%);
+  background: radial-gradient(120% 140% at 10% 0%, #8b35ff 0%, #4a17a8 45%, #1d0b40 100%);
   border-block: 1px solid rgba(140, 255, 63, 0.14);
 }
 .founder::before {
@@ -615,7 +615,7 @@
   font-weight: 800;
   font-size: clamp(5.5rem, 19vw, 19rem);
   line-height: 0.78;
-  letter-spacing: -0.055em;
+  letter-spacing: 0;
   color: rgba(246, 241, 255, 0.05);
   white-space: nowrap;
   pointer-events: none;
@@ -668,9 +668,9 @@
   max-width: 26rem;
   margin-inline: auto;
   padding: 1.4rem 1.4rem 1.2rem;
-  border-radius: 18px;
+  border-radius: 14px;
   border: 1px solid var(--line-gold);
-  background: rgba(7, 6, 10, 0.72);
+  background: rgba(13, 6, 25, 0.72);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
   box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.06);
@@ -699,7 +699,7 @@
   font-family: var(--font-display);
   font-weight: 600;
   font-size: 1.45rem;
-  letter-spacing: -0.015em;
+  letter-spacing: 0;
 }
 .pass-stamp {
   font-family: var(--font-display);
@@ -788,7 +788,7 @@
   text-transform: uppercase;
   color: var(--gold);
 }
-.timeline h3 { margin: 0.5rem 0 0.45rem; font-size: 1.5rem; line-height: 1.1; letter-spacing: -0.015em; }
+.timeline h3 { margin: 0.5rem 0 0.45rem; font-size: 1.5rem; line-height: 1.1; letter-spacing: 0; }
 .timeline p { max-width: 32rem; color: var(--cream-dim); font-size: 0.94rem; line-height: 1.6; }
 
 @media (min-width: 760px) {
@@ -821,7 +821,7 @@
   font-weight: 600;
   font-size: 1.12rem;
   line-height: 1.3;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
   color: var(--cream);
   transition: color 0.25s;
 }
@@ -872,9 +872,9 @@
   animation: embers 16s linear infinite;
 }
 .hero-art img { object-position: 16% 42%; transform: scaleX(-1); }
-.hero h1 { text-shadow: 0 6px 50px rgba(7, 6, 10, 0.75); }
+.hero h1 { text-shadow: 0 6px 50px rgba(13, 6, 25, 0.75); }
 .hero h1 em { filter: drop-shadow(0 0 26px rgba(140, 255, 63, 0.55)); }
-.hero-stats { background: rgba(7, 6, 10, 0.72); }
+.hero-stats { background: rgba(13, 6, 25, 0.72); }
 .hero-stats-inner strong { font-size: clamp(2.6rem, 5vw, 4.4rem); text-shadow: 0 0 34px rgba(140, 255, 63, 0.45); }
 @keyframes embers { to { background-position: 20px -220px, 140px -190px, 90px -220px; } }
 
@@ -905,8 +905,8 @@
     position: absolute;
     inset: 0;
     background:
-      linear-gradient(90deg, #07060a 4%, rgba(7, 6, 10, 0.72) 36%, transparent 62%),
-      linear-gradient(0deg, #07060a 3%, transparent 42%);
+      linear-gradient(90deg, #0d0619 4%, rgba(13, 6, 25, 0.72) 36%, transparent 62%),
+      linear-gradient(0deg, #0d0619 3%, transparent 42%);
   }
   .hero-art img { object-position: left 25%; }
   .hero-caption { display: none; }
@@ -927,7 +927,7 @@
   overflow: hidden;
   border: 2px solid color-mix(in srgb, var(--result) 60%, transparent);
   border-radius: 28px;
-  background: linear-gradient(180deg, #160b2b 0%, #3b1236 62%, #160c18 100%);
+  background: linear-gradient(180deg, #1a0b38 0%, #4a17a8 62%, #160a2c 100%);
   box-shadow: 0 0 90px -28px var(--result);
 }
 .fling-demo[data-band="common"] { --result: #b3abc4; }
@@ -950,7 +950,7 @@
   font-family: var(--font-display);
   font-size: clamp(2.2rem, 7vw, 5rem);
   line-height: 1;
-  letter-spacing: -0.03em;
+  letter-spacing: 0;
   color: var(--result);
   text-shadow: 0 0 44px var(--result);
 }
@@ -962,7 +962,7 @@
   align-items: center;
   justify-items: center;
   padding: 1.1rem clamp(1rem, 3vw, 2rem) 1.4rem;
-  background: rgba(7, 6, 10, 0.72);
+  background: rgba(13, 6, 25, 0.72);
 }
 .fling-angle { display: flex; align-items: center; gap: 0.7rem; }
 .fling-angle button {
@@ -1035,7 +1035,7 @@
   justify-content: flex-end;
   min-height: 210px;
   padding: 1.1rem;
-  border-radius: 20px;
+  border-radius: 14px;
   border: 1px solid color-mix(in srgb, var(--biome) 55%, transparent);
   background:
     radial-gradient(90% 60% at 50% 0%, color-mix(in srgb, var(--biome) 75%, transparent), transparent 75%),
@@ -1043,7 +1043,7 @@
   transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
 }
 .biome:hover { transform: translateY(-8px); box-shadow: 0 0 50px -8px var(--biome); }
-.biome > span { margin-bottom: auto; font-family: var(--font-display); font-size: 1rem; font-weight: 700; color: #fff; text-shadow: 0 1px 6px #07060a; }
+.biome > span { margin-bottom: auto; font-family: var(--font-display); font-size: 1rem; font-weight: 700; color: #fff; text-shadow: 0 1px 6px #0d0619; }
 .biome strong { font-family: var(--font-display); font-size: 1.4rem; line-height: 1.1; }
 .biome p { margin-top: 0.35rem; color: var(--cream-dim); font-size: 0.85rem; line-height: 1.45; }
 .biome--nature { --biome: #35c759; }
@@ -1078,3 +1078,10 @@
   .hero-art img { transform: scaleX(-1); }
   .capture:hover .capture-frame img { transform: none; }
 }
+
+/* Títulos en Russo One: más ancha que la anterior, tamaños ajustados. */
+.hero h1 { font-size: clamp(2.5rem, 11.6vw, 4.6rem); line-height: 1; }
+@media (min-width: 900px) { .hero h1 { font-size: clamp(3.4rem, 5.9vw, 5.4rem); } }
+.fling-result strong { font-size: clamp(1.9rem, 6vw, 4.2rem); }
+.hero h1 em { filter: none; text-shadow: none; }
+.biome strong { font-size: 1.15rem; }

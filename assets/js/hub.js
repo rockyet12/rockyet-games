@@ -43,18 +43,15 @@
     const titleLines = hero.querySelectorAll(".hub-title .line > span");
     const fadeEls = hero.querySelectorAll("[data-hero-fade]");
     const cards = hero.querySelectorAll(".hero-card");
-    const note = hero.querySelector(".hero-note");
 
     gsap.set(titleLines, { yPercent: 112, rotate: 2 });
     gsap.set(fadeEls, { autoAlpha: 0, y: 18 });
     gsap.set(cards, { autoAlpha: 0, y: 44, scale: 0.94 });
-    gsap.set(note, { autoAlpha: 0, y: 16 });
 
     const tl = gsap.timeline({ defaults: { ease: "power3.out" }, delay: 0.08 });
     tl.to(titleLines, { yPercent: 0, rotate: 0, duration: 1.05, stagger: 0.09 }, 0)
       .to(fadeEls, { autoAlpha: 1, y: 0, duration: 0.75, stagger: 0.08 }, 0.18)
-      .to(cards, { autoAlpha: 1, y: 0, scale: 1, duration: 0.95, stagger: 0.1 }, 0.24)
-      .to(note, { autoAlpha: 1, y: 0, duration: 0.6 }, 0.78);
+      .to(cards, { autoAlpha: 1, y: 0, scale: 1, duration: 0.95, stagger: 0.1 }, 0.24);
 
     // Parallax de scroll: las tarjetas se separan suavemente al bajar del hero.
     gsap.to(".hero-card--main", {

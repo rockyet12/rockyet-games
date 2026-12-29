@@ -1,7 +1,7 @@
 /* ==========================================================================
    ROCKYET GAMES — base compartida
    Tokens de marca, reset, header, footer, botones y componentes comunes.
-   Paleta "Neon Vineyard": negro, morado vino, verde neón y rojo.
+   Paleta de marca: morado profundo, violeta y verde neón.
    Mobile-first: estilos base para teléfono, mejoras con min-width.
    ========================================================================== */
 
@@ -9,24 +9,26 @@
    1. Tokens
    -------------------------------------------------------------------------- */
 :root {
-  --bg: #07060a;
-  --bg-soft: #0f0b15;
-  --surface: #171020;
+  --bg: #0d0619;
+  --bg-soft: #160a2c;
+  --surface: #1f0f3b;
   --cream: #f6f1ff;
-  --cream-dim: #c2b7d7;
-  --ink: #09060d;
-  --ink-soft: #4c3a63;
-  --gold: #8cff3f;
-  --gold-soft: #d6ffb0;
-  --gold-deep: #44b81e;
+  --cream-dim: #cdbfe6;
+  --ink: #0f0720;
+  --ink-soft: #4b2f78;
+  --gold: #a6ff4a;
+  --gold-soft: #dcffb8;
+  --gold-deep: #5fe02a;
+  --violet: #a24bff;
+  --violet-soft: #c48aff;
   --ember: #ff3355;
-  --wine: #6f2149;
-  --wine-soft: #a8487f;
-  --wine-deep: #320c21;
-  --line: rgba(214, 196, 255, 0.14);
-  --line-soft: rgba(214, 196, 255, 0.07);
-  --line-gold: rgba(140, 255, 63, 0.32);
-  --font-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --wine: #5b1fc2;
+  --wine-soft: #a24bff;
+  --wine-deep: #2a0f57;
+  --line: rgba(190, 140, 255, 0.24);
+  --line-soft: rgba(190, 140, 255, 0.13);
+  --line-gold: rgba(176, 107, 255, 0.55);
+  --font-display: "Russo One", "Arial Black", Impact, sans-serif;
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --wrap: 1280px;
   --gutter: clamp(1.25rem, 4vw, 2.75rem);
@@ -56,7 +58,7 @@ body {
   min-height: 100%;
   background:
     radial-gradient(60rem 40rem at 85% -10%, rgba(140, 255, 63, 0.06), transparent 60%),
-    radial-gradient(52rem 36rem at -5% 18%, rgba(111, 33, 73, 0.28), transparent 65%),
+    radial-gradient(52rem 36rem at -5% 18%, rgba(106, 27, 255, 0.28), transparent 65%),
     var(--bg);
   color: var(--cream);
   font-family: var(--font-body);
@@ -81,9 +83,9 @@ h1, h2, h3 {
 }
 
 h2 {
-  font-size: clamp(2.3rem, 5.6vw, 4.3rem);
-  line-height: 0.99;
-  letter-spacing: -0.028em;
+  font-size: clamp(2rem, 4.8vw, 3.7rem);
+  line-height: 1.06;
+  letter-spacing: 0;
 }
 
 ::selection { background: var(--gold); color: var(--ink); }
@@ -153,7 +155,7 @@ main, .site-header, .site-footer { position: relative; z-index: 1; }
   gap: 0.5rem;
   min-height: 46px;
   padding: 0.8rem 1.3rem;
-  border-radius: 999px;
+  border-radius: 8px;
   border: 1px solid transparent;
   font-family: var(--font-body);
   font-weight: 600;
@@ -173,7 +175,7 @@ main, .site-header, .site-footer { position: relative; z-index: 1; }
 .btn-lg { min-height: 52px; padding: 0.95rem 1.6rem; font-size: 0.95rem; }
 
 .btn-gold {
-  background: linear-gradient(135deg, #d6ffb0 0%, var(--gold) 48%, var(--gold-deep) 100%);
+  background: var(--gold);
   color: var(--ink);
   box-shadow: 0 14px 34px -12px rgba(140, 255, 63, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
@@ -214,12 +216,12 @@ main, .site-header, .site-footer { position: relative; z-index: 1; }
   position: sticky;
   top: 0;
   z-index: 60;
-  background: linear-gradient(180deg, rgba(7, 6, 10, 0.94), rgba(7, 6, 10, 0));
+  background: linear-gradient(180deg, rgba(13, 6, 25, 0.94), rgba(13, 6, 25, 0));
   border-bottom: 1px solid transparent;
   transition: background-color 0.35s, border-color 0.35s;
 }
 .site-header.is-scrolled {
-  background: rgba(7, 6, 10, 0.88);
+  background: rgba(13, 6, 25, 0.88);
   -webkit-backdrop-filter: blur(16px) saturate(1.3);
   backdrop-filter: blur(16px) saturate(1.3);
   border-bottom-color: var(--line-soft);
@@ -284,7 +286,7 @@ main, .site-header, .site-footer { position: relative; z-index: 1; }
     font-family: var(--font-display);
     font-size: 1.4rem;
     font-weight: 600;
-    letter-spacing: -0.015em;
+    letter-spacing: 0;
     color: var(--cream);
     text-decoration: none;
   }
@@ -477,7 +479,7 @@ main, .site-header, .site-footer { position: relative; z-index: 1; }
   font-weight: 600;
   font-size: clamp(1.9rem, 2.6vw, 2.6rem);
   line-height: 1;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
   color: var(--gold);
   font-variant-numeric: tabular-nums;
 }
@@ -505,7 +507,7 @@ main, .site-header, .site-footer { position: relative; z-index: 1; }
   z-index: 2;
   overflow: hidden;
   padding: 0.85rem 0;
-  background: linear-gradient(90deg, #320c21 0%, var(--wine) 50%, #320c21 100%);
+  background: linear-gradient(90deg, #2a0f57 0%, var(--wine) 50%, #2a0f57 100%);
   color: var(--cream);
   border-block: 1px solid rgba(140, 255, 63, 0.22);
 }
@@ -563,7 +565,7 @@ main, .site-header, .site-footer { position: relative; z-index: 1; }
   font-weight: 600;
   font-size: clamp(2rem, 4vw, 2.75rem);
   line-height: 1;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
   color: var(--gold);
 }
 .mini-stats span { display: block; margin-top: 0.4rem; color: var(--cream-dim); font-size: 0.78rem; }
@@ -604,7 +606,7 @@ main, .site-header, .site-footer { position: relative; z-index: 1; }
 .row-title {
   font-size: 1.5rem;
   line-height: 1.05;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
   margin: 0;
 }
 .row-desc { margin-top: 0.4rem; color: var(--cream-dim); font-size: 0.9rem; line-height: 1.5; }
@@ -669,7 +671,7 @@ main, .site-header, .site-footer { position: relative; z-index: 1; }
   gap: 1rem 2rem;
   margin-bottom: 1.5rem;
   padding: 1.4rem 1.5rem;
-  border-radius: 16px;
+  border-radius: 14px;
   border: 1px solid var(--line-gold);
   background: rgba(140, 255, 63, 0.06);
 }
@@ -679,7 +681,7 @@ main, .site-header, .site-footer { position: relative; z-index: 1; }
   font-family: var(--font-display);
   font-size: 1.2rem;
   font-weight: 600;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
   color: var(--cream);
 }
 .channel-cta p {
@@ -702,7 +704,7 @@ main, .site-header, .site-footer { position: relative; z-index: 1; }
   gap: 1rem 2rem;
   margin-top: 1.5rem;
   padding: 1.4rem 1.5rem;
-  border-radius: 16px;
+  border-radius: 14px;
   border: 1px solid var(--line);
   background: rgba(246, 241, 255, 0.03);
 }
@@ -774,7 +776,7 @@ main, .site-header, .site-footer { position: relative; z-index: 1; }
   font-weight: 700;
   font-size: clamp(3.4rem, 15.5vw, 15rem);
   line-height: 0.78;
-  letter-spacing: -0.045em;
+  letter-spacing: 0;
   text-align: center;
   white-space: nowrap;
   color: rgba(246, 241, 255, 0.09);
@@ -854,14 +856,14 @@ main { overflow-x: clip; }
   margin: -0.6rem -2% -0.9rem;
   padding: 1rem 0;
   transform: rotate(-1.1deg);
-  background: linear-gradient(90deg, #44b81e, #8cff3f 30%, #d6ffb0 50%, #8cff3f 70%, #44b81e);
-  color: var(--ink);
+  background: linear-gradient(90deg, #6a1bff, #a24bff 50%, #6a1bff);
+  color: #fff;
   border: 0;
-  box-shadow: 0 0 60px -8px rgba(140, 255, 63, 0.55);
+  box-shadow: 0 0 60px -8px rgba(139, 53, 255, 0.8);
 }
 .ticker-track { animation-duration: 28s; }
 .ticker-set span { font-size: clamp(1.1rem, 2vw, 1.5rem); }
-.ticker-set span::after { color: #a30f2c; }
+.ticker-set span::after { color: var(--gold); }
 .btn-gold { position: relative; overflow: hidden; }
 .btn-gold:not(.is-disabled)::after {
   content: "";
@@ -872,8 +874,48 @@ main { overflow-x: clip; }
   animation: shine 4.5s ease-in-out infinite;
   pointer-events: none;
 }
-.section h2 em { color: var(--gold); font-weight: 500; text-shadow: 0 0 42px rgba(140, 255, 63, 0.5); }
+.section h2 em { color: var(--violet-soft); font-style: normal; }
 @keyframes shine { 0%, 62% { transform: translateX(-110%); } 88%, 100% { transform: translateX(110%); } }
+
+/* --------------------------------------------------------------------------
+   Marca: Russo One tiene un solo peso y no tiene cursiva; sin versiones falsas.
+   -------------------------------------------------------------------------- */
+html { font-synthesis: none; }
+h1, h2 { text-transform: uppercase; }
+.btn { font-weight: 700; }
+.kicker { padding: 0.45rem 0.8rem; border-radius: 6px; background: var(--gold); color: var(--ink); font-weight: 700; letter-spacing: 0.1em; }
+.kicker::before { display: none; }
+.eyebrow { border-radius: 6px; background: rgba(162, 75, 255, 0.2); color: #fff; }
+
+/* Comunidad: los canales abiertos van primero y en grande; el resto, compacto. */
+.community-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; border: 0; }
+.community-list > li { border: 0; min-width: 0; }
+.community-list .row-num { display: none; }
+.community-list .community-row {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+  height: 100%;
+  padding: 1.1rem;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: rgba(190, 140, 255, 0.06);
+}
+.community-list .row-title { font-size: 1.05rem; }
+.community-list .row-end { margin: auto 0 0; }
+.community-list .is-disabled .row-desc { display: none; }
+.community-list > li:has(.community-row:not(.is-disabled)) { order: -1; grid-column: 1 / -1; }
+.community-list .community-row:not(.is-disabled) { padding: clamp(1.4rem, 3vw, 2.2rem); border: 0; background: linear-gradient(120deg, #6a1bff, #a24bff); }
+.community-list .community-row:not(.is-disabled) .row-title { font-size: clamp(1.6rem, 3vw, 2.3rem); }
+.community-list .community-row:not(.is-disabled) :is(.row-kicker, .row-desc) { color: #fff; }
+.community-list .community-row:not(.is-disabled) .row-end { position: absolute; top: 1.4rem; right: 1.6rem; margin: 0; }
+.community-list .community-row:not(.is-disabled) .row-arrow { display: block; color: var(--gold); font-size: 1.8rem; }
+@media (min-width: 760px) {
+  .community-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .community-list > li:has(.community-row:not(.is-disabled)) { grid-column: span 2; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

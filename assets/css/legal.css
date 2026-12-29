@@ -10,7 +10,7 @@
   border-bottom: 1px solid var(--line-soft);
   background:
     radial-gradient(60rem 30rem at 85% -20%, rgba(140, 255, 63, 0.07), transparent 60%),
-    radial-gradient(46rem 28rem at -5% 10%, rgba(111, 33, 73, 0.3), transparent 65%);
+    radial-gradient(46rem 28rem at -5% 10%, rgba(106, 27, 255, 0.3), transparent 65%);
 }
 
 .legal-hero .kicker { margin-bottom: 1rem; }
@@ -18,9 +18,9 @@
 .legal-hero h1 {
   font-size: clamp(2.6rem, 7vw, 5rem);
   line-height: 0.95;
-  letter-spacing: -0.03em;
+  letter-spacing: 0;
 }
-.legal-hero h1 em { font-style: italic; color: var(--gold); }
+.legal-hero h1 em { font-style: normal; color: var(--violet-soft); }
 
 .legal-hero p.lede {
   margin: 1.25rem 0 0;
@@ -45,7 +45,7 @@
 .legal-toc {
   align-self: start;
   padding: 1.25rem 1.4rem;
-  border-radius: 16px;
+  border-radius: 14px;
   border: 1px solid var(--line);
   background: rgba(246, 241, 255, 0.03);
 }
@@ -75,12 +75,12 @@
   margin: 0 0 0.9rem;
   font-size: clamp(1.5rem, 2.8vw, 2.1rem);
   line-height: 1.05;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
 }
 .legal-body h3 {
   margin: 1.6rem 0 0.5rem;
   font-size: 1.08rem;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
 }
 .legal-body p, .legal-body li {
   color: var(--cream-dim);
@@ -97,7 +97,7 @@
 .legal-callout {
   margin: 0 0 1.5rem;
   padding: 1.2rem 1.4rem;
-  border-radius: 16px;
+  border-radius: 14px;
   border: 1px solid var(--line-gold);
   background: rgba(140, 255, 63, 0.06);
   color: var(--cream);

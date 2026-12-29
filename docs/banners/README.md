@@ -1,6 +1,6 @@
 # Kit de banners — Fling Ranch: Ragdoll Beasts
 
-Banners y artes promocionales del juego en la paleta **Neon Vineyard** (negro `#07060a`, morado vino `#6f2149`, verde neón `#8cff3f`, rojo `#ff3355`, blanco lila `#f6f1ff`).
+Banners y artes promocionales del juego en la paleta de marca (morado profundo `#0d0619`, violeta `#a24bff`, verde neón `#a6ff4a`, blanco lila `#f6f1ff`).
 
 ## Archivos publicados (en `assets/games/fling-ranch/`)
 
@@ -33,7 +33,7 @@ Banners y artes promocionales del juego en la paleta **Neon Vineyard** (negro `#
      -resize 1344x768^ -gravity center -extent 1344x768 -strip -quality 91 keyart_v2_16x9.jpg
    ```
 
-3. **Composición tipográfica** con la plantilla `banner.html` de esta carpeta: usa las fuentes del sitio (Fraunces + Inter vía Google Fonts), los tokens de `assets/css/base.css` y la misma paleta. Se renderiza cada formato con viewport exacto y captura de navegador (`agent-browser` / Chromium):
+3. **Composición tipográfica** con la plantilla `banner.html` de esta carpeta: usa las fuentes del sitio (Russo One + Inter vía Google Fonts), los tokens de `assets/css/base.css` y la misma paleta. Se renderiza cada formato con viewport exacto y captura de navegador (`agent-browser` / Chromium):
 
    | Formato | Query | Viewport |
    |---|---|---|
