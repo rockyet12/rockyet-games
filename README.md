@@ -80,7 +80,7 @@ window.ROCKYET = {
 
 1. **Estático primero, sin build.** HTML + CSS + JS plano servido directo por GitHub Pages. Cualquier cambio se ve en segundos y no hay cadena de dependencias que romper.
 2. **Mejora progresiva.** El contenido es visible por defecto. Las animaciones (GSAP + Lenis) solo se cargan en el hub y se activan si las librerías existen y el usuario no pidió `prefers-reduced-motion`. Si algo falla, el sitio queda perfectamente legible.
-3. **Links de promoción como datos.** Toda la conversión (Roblox, Community, Discord, TikTok, Instagram, YouTube) vive en `config.js`. El HTML declara intención con `data-link` y `core.js` resuelve URL / label / estado coming soon. Publicar el juego es cambiar una línea.
+3. **Links de promoción como datos.** Toda la conversión (Roblox, Community, Discord, TikTok, Instagram, YouTube) vive en `config.js`. El HTML declara intención con `data-link` y `core.js` resuelve URL / label / estado coming soon. Los botones se activan cambiando una línea; los textos que dicen que el juego no salió se cambian a mano (ver "Publicar en Roblox").
 4. **Rutas relativas para subpath.** Todas las rutas internas son relativas, así el sitio funciona igual en `http://localhost:8000/` que en `https://rockyet12.github.io/rockyet-games/`. Las únicas URLs absolutas son las de SEO (`canonical`, `og:image`, sitemap), que deben actualizarse si cambia el dominio.
 5. **Diseño compartido con herencia real.** `base.css` define tokens y componentes comunes (header sticky, botones, community rows, footer, toast). `hub.css` y `game.css` solo agregan lo propio de cada página. Un solo lenguaje visual: negro, morado vino, verde neón y rojo; **Russo One** para display e **Inter** para cuerpo.
 6. **Animación con librerías reales, vendorizadas.** GSAP 3.15 + ScrollTrigger + Lenis viven en `assets/vendor/`, sin CDN. El hero tiene timeline de entrada con líneas enmascaradas, spotlight que sigue el puntero, parallax por puntero y por scroll, tilt sutil en cards y smooth scroll en desktop.
@@ -136,7 +136,7 @@ Para activar Pages en un repo nuevo: Settings → Pages → Source: **GitHub Act
 
 ## Qué actualizar cuando el juego avance
 
-- **Publicar en Roblox** → llenar `links.game` en `config.js`; los CTA cambian solos a “Play on Roblox”.
+- **Publicar en Roblox** → llenar `links.game` en `config.js`; los CTA cambian solos a “Jugar en Roblox”. En el mismo commit, corregir a mano los textos que dicen que todavía no se puede jugar: `grep -rniE "próximamente|todavía no|no está publicado|cuando abra" *.html games`.
 - **Abrir redes/community** → llenar los links en `config.js`; las filas dejan de mostrar “Coming soon”.
 - **Agregar un juego nuevo** → sumar una card en la estantería de `index.html` (`.game-card`), su carpeta en `games/<slug>/index.html`, el link en `sitemap.xml` y una entrada en `tests/site.test.mjs` si querés validarlo.
 - **Activar el email de contacto o una waitlist** → llenar `links.email` / `links.waitlist` en `config.js` (https o email válido). Los CTA de waitlist, el footer y las páginas legales se actualizan solos (mailto dinámico, textos honestos que se ocultan). Si la waitlist es un formulario embebido (no solo link), actualizar la CSP (`form-action`/`frame-src`) y la política de privacidad.
@@ -147,4 +147,4 @@ Para activar Pages en un repo nuevo: Settings → Pages → Source: **GitHub Act
 
 ## Estado
 
-Sitio en construcción activa junto al juego. Fling Ranch sigue en desarrollo sin publicar; el contenido de la página refleja el build interno actual (52 especies, 6 bandas de rareza, PvP de 4 rondas, Coin Parkour, trading seguro, 8 jefes semanales rotativos y Lobby expandido).
+Sitio en construcción activa junto al juego. Fling Ranch sigue en desarrollo sin publicar; el contenido de la página refleja el build interno actual (52 especies, 6 bandas de rareza, PvP por turnos, torre de parkour, trading seguro, 8 jefes semanales rotativos y Lobby expandido).

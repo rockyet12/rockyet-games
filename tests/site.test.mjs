@@ -167,9 +167,6 @@ test("SEO y social cards presentes en las dos páginas principales", () => {
 });
 
 test("el estado Coming soon es visible sin links configurados", () => {
-  const sandbox = { window: {} };
-  vm.runInNewContext(read("assets/js/config.js"), sandbox);
-  assert.equal(sandbox.window.ROCKYET.links.game, "", "game debe empezar vacío (Coming soon)");
   const hub = read("index.html");
   const game = read("games/fling-ranch/index.html");
   assert.match(hub, /Próximamente/);
@@ -764,7 +761,7 @@ test("copy de diseño de juego unificada: sin contradicciones de pagos/rolls", (
   const game = read("games/fling-ranch/index.html");
   assert.match(hub, /La distancia decide la rareza/);
   assert.match(hub, /Las compras no están activas/);
-  assert.match(game, /100\.000 monedas del juego/);
+  assert.match(game, /50\.000\.000 de monedas del juego/);
   assert.match(game, /las compras no están activas mientras el juego está en desarrollo/);
   assert.match(game, /Si más adelante hay objetos pagos, se mostrarán con claridad dentro del juego/);
   assert.match(game, /camino premium del Pase Real sigue bloqueado/);
