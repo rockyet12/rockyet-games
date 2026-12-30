@@ -7,7 +7,7 @@ window.ROCKYET = {
     siteUrl: "https://rockyet12.github.io/rockyet-games/",
   },
   links: {
-    game: "", // Experiencia de Fling Ranch en Roblox (cuando se publique) -> "Jugar en Roblox"
+    game: "", // Experiencia de Rancho Salvaje en Roblox (cuando se publique) -> "Jugar en Roblox"
     group: "", // Comunidad de Roblox (roblox.com/communities/<id>)
     discord: "",
     tiktok: "",

@@ -1,4 +1,4 @@
-# Kit de banners — Fling Ranch: Ragdoll Beasts
+# Kit de banners — Rancho Salvaje: ¡Atrapa y Pelea!
 
 Banners y artes promocionales del juego en la paleta de marca (morado profundo `#0d0619`, violeta `#a24bff`, verde neón `#a6ff4a`, blanco lila `#f6f1ff`).
 

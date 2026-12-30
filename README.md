@@ -1,6 +1,6 @@
-# Rockyet Games — hub de estudio + Fling Ranch
+# Rockyet Games — hub de estudio + Rancho Salvaje
 
-Sitio estático de promoción para el estudio **Rockyet Games** y su primer juego, **Fling Ranch: Ragdoll Beasts** (Roblox, en desarrollo).
+Sitio estático de promoción para el estudio **Rockyet Games** y su primer juego, **Rancho Salvaje: ¡Atrapa y Pelea!** (Roblox, en desarrollo).
 
 **En vivo:** https://rockyet12.github.io/rockyet-games/
 
@@ -8,7 +8,7 @@ Sitio estático de promoción para el estudio **Rockyet Games** y su primer jueg
 
 | Ruta | Qué es | Objetivo |
 |---|---|---|
-| `/` | Hub de estudio: hero animado, juego destacado, estantería de títulos, estudio, devlog y comunidad. | Presentar el estudio y empujar al jugador a explorar Fling Ranch y seguir los canales sociales. |
+| `/` | Hub de estudio: hero animado, juego destacado, estantería de títulos, estudio, devlog y comunidad. | Presentar el estudio y empujar al jugador a explorar Rancho Salvaje y seguir los canales sociales. |
 | `/games/fling-ranch/` | Landing completa del juego: loop, capturas reales, mundo/islas, rareza, modos, rancho, jefe semanal, Founder Gift, roadmap y FAQ. | Convertir visitas en interesados: jugar cuando salga (CTA configurable) y compartir. |
 | `/404.html` | Página de error on-brand. | Devolver al visitante al hub o al juego. |
 | `/privacy.html` | Política de privacidad (en español). | Explicar con honestidad que no hay analítica/cookies y qué terceros intervienen (GitHub Pages, Google Fonts, links externos). |
@@ -42,7 +42,7 @@ window.ROCKYET = {
 - Si el link tiene URL: se activa (href real), abre en pestaña nueva (para `http(s)`) con `rel="noopener noreferrer"` y cambia al texto de `data-ready-label` (por ejemplo “Play on Roblox”).
 - `data-link="waitlist"` usa `links.waitlist`; si está vacío cae a `links.email` (mailto) con el texto de `data-email-label`. Si ninguno existe, el CTA queda “Coming soon” deshabilitado.
 - Seguridad: `core.js` valida cada URL antes de usarla — solo acepta `https://` para links externos y un email básico para `email` (se prefija `mailto:`). Cualquier otro valor (`javascript:`, `data:`, `http://`, comillas, etc.) se descarta y el elemento queda en “Coming soon”.
-- Si está vacío: los CTA de juego/Discord/waitlist quedan deshabilitados (`is-disabled`, `aria-disabled="true"`, `tabindex="-1"`, sin `href`) y las filas sociales muestran el chip **Coming soon** sin flecha. `data-empty-href` + `data-empty-label` se reservan para CTA que sí tienen una página interna real (por ejemplo “See Fling Ranch”).
+- Si está vacío: los CTA de juego/Discord/waitlist quedan deshabilitados (`is-disabled`, `aria-disabled="true"`, `tabindex="-1"`, sin `href`) y las filas sociales muestran el chip **Coming soon** sin flecha. `data-empty-href` + `data-empty-label` se reservan para CTA que sí tienen una página interna real (por ejemplo “See Rancho Salvaje”).
 - Waitlist y contacto sólo se muestran si hay canal: `[data-channel-empty]` oculta el aviso “no hay waitlist” cuando `waitlist` o `email` está configurado; `[data-contact]` crea el `mailto:` en el footer y en las páginas legales (y `[data-contact-empty]` / `[data-contact-line]` alternan el texto honesto).
 - No hace falta build ni deploy manual: con hacer push a `main`, GitHub Actions corre los tests y publica.
 
@@ -147,4 +147,4 @@ Para activar Pages en un repo nuevo: Settings → Pages → Source: **GitHub Act
 
 ## Estado
 
-Sitio en construcción activa junto al juego. Fling Ranch sigue en desarrollo sin publicar; el contenido de la página refleja el build interno actual (52 especies, 6 bandas de rareza, PvP por turnos, torre de parkour, trading seguro, 8 jefes semanales rotativos y Lobby expandido).
+Sitio en construcción activa junto al juego. Rancho Salvaje sigue en desarrollo sin publicar; el contenido de la página refleja el build interno actual (52 especies, 6 bandas de rareza, PvP por turnos, torre de parkour, trading seguro, 8 jefes semanales rotativos y Lobby expandido).
